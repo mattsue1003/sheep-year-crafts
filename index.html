@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 羊年手作與活動教案影片庫</title>
+<meta name="description" content="羊年新年手工藝與活動的 YouTube 影片資料庫，可依類別、對象、難度、長度搜尋，供社區與學校備課參考。">
+<style>
+:root{
+  --ink:#3b2218; --green:#c8201a; --lime:#f7c9c4; --yellow:#f2d27a; --orange:#c8201a;
+  --red:#c8201a; --red-soft:#c8201a; --cream:#fdebd0; --sky:#fbdcd8; --sky-deep:#8f1410; --leaf:#fdeeea;
+  --paper:#fffaf0; --card:#ffffff; --muted:#8a6f5c; --line:#4a2c1a; --soft:#f3ead9;
+  --radius:20px; --bw:2.5px; --pop:0 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.6;
+  font-family:"Hiragino Maru Gothic ProN","jf-openhuninn-2.0","Yuanti TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  background-image:radial-gradient(#fbdcd8 2.5px,transparent 3px),radial-gradient(#f6e7bd 2.5px,transparent 3px);
+  background-size:56px 56px;background-position:0 0,28px 28px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+
+header.hero{padding:26px 20px 10px;text-align:center}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px 26px;align-items:center}
+.hny{grid-column:1/-1;margin:0;font-size:clamp(34px,5.2vw,56px);font-weight:900;letter-spacing:.08em;font-style:italic;font-family:"Avenir Next","Futura","Arial Rounded MT Bold",sans-serif;
+  color:var(--red)}
+.yr{font-size:clamp(54px,11vw,128px);font-weight:800;line-height:1;letter-spacing:.02em;color:var(--paper);font-family:"Avenir Next","Futura","Arial Rounded MT Bold",sans-serif;
+  -webkit-text-stroke:3px var(--red);paint-order:stroke fill;text-shadow:0 0 0 #fff}
+.yr.l{text-align:right}.yr.r{text-align:left;-webkit-text-stroke-color:var(--red-soft)}
+.mascot{width:clamp(150px,22vw,230px);height:auto;display:block}
+.hero h1{grid-column:1/-1;margin:4px 0 0;font-size:clamp(24px,4vw,38px);letter-spacing:.06em;font-weight:800;color:var(--red)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{grid-column:1/-1;margin:0 auto;max-width:40em;color:var(--red);font-size:15.5px}
+.countdown{grid-column:1/-1;justify-self:center;margin-top:8px;background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:6px 20px;box-shadow:var(--pop);display:flex;gap:8px;align-items:baseline;font-weight:700}
+.countdown[hidden]{display:none}
+.countdown b{font-size:28px;line-height:1.1;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.countdown span{font-size:14px}
+
+main{max-width:1180px;margin:22px auto 0;padding:0 16px 60px}
+.panel{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--pop);padding:16px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:12px 14px 12px 42px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;font-size:16px}
+.search input:focus{outline:none;box-shadow:0 0 0 4px var(--sky)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--green)}
+select{padding:10px 14px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;font-weight:700}
+.btn{padding:10px 18px;border-radius:999px;border:var(--bw) solid var(--ink);background:#fff;font-weight:800;white-space:nowrap;
+  box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;display:inline-block}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.primary:hover{background:#8f1410}
+.btn[aria-pressed="true"]{background:var(--yellow)}
+
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:16px 2px 6px}
+.chip{flex:none;padding:6px 14px;border-radius:999px;border:var(--bw) solid var(--ink);background:#fff;font-size:14.5px;font-weight:800}
+.chip small{font-weight:700;color:var(--muted);margin-left:5px}
+.chip:hover{background:var(--leaf)}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff}
+.chip[aria-pressed="true"] small{color:#ffd9d2}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;margin-top:8px;padding-top:12px;border-top:2.5px dotted #d9c7b3}
+.fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fgroup .lab{font-size:13px;color:var(--green);font-weight:800;margin-right:2px;min-width:2.4em}
+.fgroup .chip{padding:3px 11px;font-size:13.5px;border-width:2px}
+.fgroup .chip[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 4px 14px;flex-wrap:wrap}
+.status h2{margin:0;font-size:19px;font-weight:800}
+.status h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--orange);border:2px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.status .clear{background:none;border:none;color:var(--orange);font-weight:800;text-decoration:underline;padding:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 18px}
+.card{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--pop);
+  display:flex;flex-direction:column;position:relative;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--sky);border:none;border-bottom:var(--bw) solid var(--ink);padding:0;display:block;width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .len{position:absolute;right:8px;bottom:8px;background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:12.5px;padding:0 8px;border-radius:999px;font-weight:800}
+.thumb .len.s{background:var(--red);color:#fff}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(255,255,255,.35);transition:opacity .15s}
+.thumb:hover .play,.thumb:focus-visible .play{opacity:1}
+.play i{width:56px;height:56px;border-radius:50%;background:var(--yellow);border:var(--bw) solid var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.play i::after{content:"";border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.catline{font-size:12.5px;font-weight:800;color:var(--green);display:flex;gap:8px;align-items:center}
+.diff{color:var(--muted);font-weight:700}
+.card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{color:var(--orange)}
+.card h3 button:focus-visible{outline:3px solid var(--sky-deep)}
+.ch{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tag{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--cream);color:var(--ink)}
+.tag.a{background:var(--sky)}
+.fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:var(--bw) solid var(--ink);background:#fff;
+  font-size:18px;line-height:1;display:grid;place-items:center;color:var(--ink);z-index:1}
+.fav[aria-pressed="true"]{background:var(--yellow)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);background:#fff;border:var(--bw) dashed var(--ink);border-radius:var(--radius);font-weight:700}
+.empty b{display:block;font-size:44px;margin-bottom:6px}
+
+dialog{border:var(--bw) solid var(--ink);border-radius:24px;padding:0;max-width:min(920px,94vw);width:100%;max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(74,44,26,.55)}
+.dl-head{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 12px}
+.dl-head h2{margin:0;font-size:18px;line-height:1.45;flex:1;font-weight:800}
+.x{border:var(--bw) solid var(--ink);background:var(--yellow);border-radius:50%;width:38px;height:38px;font-size:20px;font-weight:800;flex:none;line-height:1}
+.player{background:#000;aspect-ratio:16/9;width:100%;max-height:54vh;margin:0 auto}
+.player.s{aspect-ratio:9/16;max-height:62vh;width:auto;margin:0 auto;display:block}
+.player-wrap{background:#000;text-align:center;border-block:var(--bw) solid var(--ink)}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.dl-body{padding:14px 18px 20px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.note{background:#fff6d6;border:2px solid var(--ink);padding:9px 14px;border-radius:14px;margin:10px 0;font-size:15px;font-weight:700}
+.plan{border:var(--bw) solid var(--ink);border-radius:18px;padding:14px 16px;margin-top:12px;background:var(--leaf)}
+.plan h3{margin:0 0 8px;font-size:16px;color:var(--green);font-weight:800}
+.plan dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;font-size:14.5px}
+.plan dt{font-weight:800}
+.plan dd{margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions a{text-decoration:none;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:13.5px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--green);color:#fff;border:var(--bw) solid var(--ink);padding:9px 20px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:600px){
+  .hero-in{gap:6px 8px}.yr{-webkit-text-stroke-width:2px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px 10px}
+  .card h3{font-size:14px}.body{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media print{
+  body{background:#fff}
+  header.hero,.panel,.fav,.thumb,dialog,.status .clear,.toast{display:none!important}
+  main{margin:0}.grid{display:block}
+  .card{box-shadow:none;break-inside:avoid;margin-bottom:8px}
+  .card .url{display:block!important;font-size:12px;color:#333}
+}
+.card .url{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <p class="hny">Happy new year</p>
+    <div class="yr l" aria-hidden="true">20</div>
+    <svg class="mascot" viewBox="0 40 200 150" role="img" aria-label="小綿羊">
+      <defs>
+        <g id="wool">
+          <circle cx="100" cy="112" r="50"/><circle cx="58" cy="92" r="20"/><circle cx="142" cy="92" r="20"/>
+          <circle cx="50" cy="122" r="21"/><circle cx="150" cy="122" r="21"/><circle cx="66" cy="150" r="20"/>
+          <circle cx="134" cy="150" r="20"/><circle cx="100" cy="158" r="20"/><circle cx="76" cy="64" r="18"/>
+          <circle cx="124" cy="64" r="18"/><circle cx="100" cy="56" r="18"/>
+        </g>
+      </defs>
+      <g stroke="#3b2218" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="76" y="166" width="13" height="20" rx="6" fill="#fde6bf"/><rect x="111" y="166" width="13" height="20" rx="6" fill="#fde6bf"/>
+        <ellipse cx="46" cy="84" rx="15" ry="9" fill="#f7c9c4" transform="rotate(-20 46 84)"/><ellipse cx="154" cy="84" rx="15" ry="9" fill="#f7c9c4" transform="rotate(20 154 84)"/>
+        <use href="#wool" fill="#fff" stroke-width="7"/><use href="#wool" fill="#fff" stroke="none"/>
+        <circle cx="56" cy="66" r="17" fill="#f2c94c"/><path d="M56 66a7 7 0 1 0 7 7" fill="none" stroke-width="3"/>
+        <circle cx="144" cy="66" r="17" fill="#f2c94c"/><path d="M144 66a7 7 0 1 1-7 7" fill="none" stroke-width="3"/>
+        <ellipse cx="100" cy="92" rx="34" ry="27" fill="#fde6bf"/>
+        <path d="M93 98q3.5 5 7 0q3.5 5 7 0" fill="none" stroke-width="3"/>
+        <g fill="none" stroke="#e9a9a3" stroke-width="2.5"><path d="M70 128q4 4 8 0"/><path d="M118 136q4 4 8 0"/><path d="M92 146q4 4 8 0"/></g>
+      </g>
+      <circle cx="86" cy="88" r="4" fill="#3b2218"/><circle cx="114" cy="88" r="4" fill="#3b2218"/>
+    <circle cx="76" cy="97" r="5" fill="#f4a7a0" opacity=".8"/><circle cx="124" cy="97" r="5" fill="#f4a7a0" opacity=".8"/>
+    </svg>
+    <div class="yr r" aria-hidden="true">27</div>
+    <h1><em>羊年</em>手作與活動教案影片庫</h1>
+    <p>蒐集 YouTube 與 Shorts 上的羊年手工藝、新年活動影片。依類別、對象、難度與長度找到適合的點子，帶進社區據點或學校教室。</p>
+    <div class="countdown" id="countdown" hidden><span>距離丁未羊年春節還有</span><b id="cd-n"></b><span>天（2027/2/6）</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-label="搜尋與篩選">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜尋：摺紙、紅包袋、黏土、毛線、棉球、三羊開泰…" aria-label="搜尋影片" autocomplete="off">
+      </label>
+      <select id="sort" aria-label="排序">
+        <option value="">排序：推薦順序</option>
+        <option value="asc">影片長度：短 → 長</option>
+        <option value="desc">影片長度：長 → 短</option>
+      </select>
+      <button class="btn" id="favToggle" aria-pressed="false">★ 我的教案清單 <span id="favN">0</span></button>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="類別"></div>
+    <div class="filters">
+      <div class="fgroup" id="f-aud" role="group" aria-label="對象"><span class="lab">對象</span></div>
+      <div class="fgroup" id="f-diff" role="group" aria-label="難度"><span class="lab">難度</span></div>
+      <div class="fgroup" id="f-len" role="group" aria-label="長度"><span class="lab">長度</span></div>
+      <div class="fgroup" id="f-lang" role="group" aria-label="語言"><span class="lab">語言</span></div>
+    </div>
+  </section>
+
+  <div class="status">
+    <h2 id="count" aria-live="polite"></h2>
+    <div>
+      <button class="btn" id="copyList" hidden>複製清單文字</button>
+      <button class="btn" id="printList" hidden>列印清單</button>
+      <button class="clear" id="clear" hidden>清除所有篩選</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <p>影片著作權均屬各 YouTube 頻道原作者，本頁僅整理連結與嵌入播放，未下載或重製影片內容。</p>
+  <p>「對象、難度、材料」標籤是依影片標題與說明初步整理，並非逐支試做後的評定；正式上課前請先完整看過影片並自行試做一次。標示「材料包」者為廠商商品示範，本頁沒有任何合作或推薦關係。</p>
+  <p>資料整理日期：2026/12/29。</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dl-title">
+  <div class="dl-head"><h2 id="dl-title"></h2><button class="x" id="dl-x" aria-label="關閉">×</button></div>
+  <div class="player-wrap"><div class="player" id="player"></div></div>
+  <div class="dl-body">
+    <div class="meta" id="dl-meta"></div>
+    <div id="dl-note"></div>
+    <div class="plan" id="dl-plan"></div>
+    <div class="actions">
+      <button class="btn primary" id="dl-fav"></button>
+      <a class="btn" id="dl-yt" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+      <button class="btn" id="dl-copy">複製連結</button>
+    </div>
+    <p class="hint">影片若顯示無法播放，請按「在 YouTube 開啟」。</p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const VIDEOS = [{"id": "YeVpt2sIDcA", "short": false, "len": "4:37", "secs": 277, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "一張色紙、免剪刀免膠水，最適合大班與低年級入門", "title": "【2027羊年必學摺紙】超可愛小綿羊摺紙教學｜一張色紙・免剪刀免膠水・新手親子零失敗", "channel": "趣.角落摺紙origami"}, {"id": "_wAxiGKy2rc", "short": false, "len": "6:19", "secs": 379, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年吉祥羊摺紙｜可愛又喜氣的招福小羊 Origami Sheep", "channel": "小礫紙屑實驗室"}, {"id": "SIQJYaYf010", "short": false, "len": "10:16", "secs": 616, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "青少年與成人"], "diff": "中", "lang": "中文", "note": "", "title": "羊年手作｜超可愛摺紙小羊 DIY ✨ Origami Sheep Tutorial", "channel": "小礫紙屑實驗室"}, {"id": "iUGQseTHiXI", "short": false, "len": "6:46", "secs": 406, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "中", "lang": "中文", "note": "可三人一組各摺一隻，合成「三羊開泰」", "title": "2027羊年摺紙｜三羊開泰！可愛生肖羊手作教學，迎接新年好運氣", "channel": "小礫紙屑實驗室"}, {"id": "sLh_eaXCkq0", "short": false, "len": "6:27", "secs": 387, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年福氣羊｜可愛招福小羊摺紙，迎接新年好運氣！", "channel": "粿兒摺紙 Gueler origami"}, {"id": "F_5sQczqUDQ", "short": false, "len": "6:53", "secs": 413, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "中", "lang": "中文", "note": "成對擺飾，適合社區據點布置", "title": "2027羊年摺紙擺飾｜一對招福小羊，為新年增添好運氣！", "channel": "粿兒摺紙 Gueler origami"}, {"id": "abAeSyTgdZM", "short": false, "len": "15:12", "secs": 912, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "", "title": "2027年新年手工生肖羊摺紙 | DIY 新年手工 | Origami sheep | 未年 折り紙 羊の折り方", "channel": "折紙手工 Hello Origami"}, {"id": "dev4NrgpYXM", "short": false, "len": "5:23", "secs": 323, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "可愛摺紙綿羊,一款大人小孩都會喜歡的手工|摺紙教學|Origami sheep", "channel": "趣.角落摺紙origami"}, {"id": "8duW8t-ZEOQ", "short": false, "len": "13:41", "secs": 821, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "中文", "note": "", "title": "How to make a paper Sheep - Origami Sheep Tutorial", "channel": "Neil Lin Origami Tutorials摺紙教學"}, {"id": "PoTCvzfPwyE", "short": false, "len": "13:45", "secs": 825, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "中文", "note": "山羊造型，可與綿羊比較外型差異", "title": "山羊摺紙教學 - 如何用一張紙就可以製作可愛的山羊 手工折紙DIY", "channel": "Neil Lin Origami Tutorials摺紙教學"}, {"id": "hqPuX6fl2U8", "short": false, "len": "1:33", "secs": 93, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "日文", "note": "日本保育員頻道，步驟少、畫面清楚，不懂日文也能跟", "title": "折り紙で羊の折り方", "channel": "保育士バンク！チャンネル【公式】"}, {"id": "H0fd27UvdYE", "short": false, "len": "8:51", "secs": 531, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "英文", "note": "", "title": "How to Fold an Origami Sheep - Tutorial :: Oveja paso a paso", "channel": "OrigamiSpirit • Leyla Torres"}, {"id": "HNxMc7kErO8", "short": false, "len": "27:08", "secs": 1628, "cat": "摺紙", "mats": ["色紙"], "aud": ["青少年與成人"], "diff": "難", "lang": "英文", "note": "小松英夫經典作品，適合進階社團或師培挑戰", "title": "Origami sheep by Hideo Komatsu", "channel": "JM's Origami Tutorials"}, {"id": "0q8_9P2IETo", "short": false, "len": "6:14", "secs": 374, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "立體數字 2027，適合教室、據點公布欄布置", "title": "迎接2027羊年｜立體數字2027創意摺紙，新年佈置簡單又喜氣！", "channel": "粿兒摺紙 Gueler origami"}, {"id": "mj2YSumNVn0", "short": false, "len": "6:30", "secs": 390, "cat": "春聯與剪紙", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年手作｜萌萌小羊DIY，新年裝飾．春聯", "channel": "粿兒摺紙 Gueler origami"}, {"id": "6cldf0st8Es", "short": false, "len": "6:58", "secs": 418, "cat": "春聯與剪紙", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年摺紙｜春聯吉祥羊 DIY｜お正月のひつじ折り紙", "channel": "粿兒摺紙 Gueler origami"}, {"id": "zNmPVqgGoqs", "short": false, "len": "2:59", "secs": 179, "cat": "春聯與剪紙", "mats": ["斗方春聯紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027 丁未羊年｜斗方春聯摺紙示範", "channel": "康寶興光影科技股份有限公司"}, {"id": "e0BY80nrmmU", "short": false, "len": "6:52", "secs": 412, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "立體「春」字，可搭配羊造型一起布置", "title": "立體〝春〞字剪紙  切り紙細工  3d chinese paper cut``yoli origami``", "channel": "Yuni paper crafts"}, {"id": "RLpMMcKt_u4", "short": false, "len": "2:12", "secs": 132, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "剪纸小课堂：剪纸绵羊，简单易学，漂亮形象", "channel": "剪纸小课堂"}, {"id": "j7wZITgvTrc", "short": false, "len": "4:07", "secs": 247, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "", "title": "剪纸小课堂203：剪纸羊头  剪纸教程视频大全 亲子手工DIY教学 折纸王子", "channel": "剪纸小课堂"}, {"id": "FdfKLeIcMBI", "short": false, "len": "0:47", "secs": 47, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "窗花基本摺剪法，可當剪紙課暖身", "title": "Easy Chinese Paper Cut | 剪紙：新年手作，窗花剪紙，其實很簡單。", "channel": "Copycat手作"}, {"id": "x6rQmj9iP_k", "short": false, "len": "1:02", "secs": 62, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "新年剪紙 4種創意剪紙 窗花", "channel": "hand craft 手工 DIY"}, {"id": "nRmLm3CcK54", "short": false, "len": "57:31", "secs": 3451, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀", "刻刀"], "aud": ["青少年與成人", "長輩與社區"], "diff": "難", "lang": "中文", "note": "完整一堂課長度的「三羊開泰」剪紙，適合長青學苑", "title": "【休闲】赖一胜剪纸艺术老师：新春剪纸（3）三羊开泰", "channel": "不惑Unilifesity"}, {"id": "glbftS1E6lI", "short": false, "len": "0:43", "secs": 43, "cat": "春聯與剪紙", "mats": ["皺紋紙", "春聯紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "中文", "note": "搓紙練小肌肉，幼兒班適用", "title": "【親子美勞】春聯搓工｜KIDS.DIY", "channel": "幼兒動手做 KIDS DIY"}, {"id": "tDRC_w-h-zc", "short": true, "len": "Shorts", "secs": 45, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年大吉！教你一個超簡單的羊年小羊剪紙！ #元旦手工 #新年手工 #剪紙 #幼兒園手工 #兒童剪紙", "channel": "dominic kingsside"}, {"id": "tEeM4NaFKfQ", "short": true, "len": "Shorts", "secs": 45, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "牽手小羊連續剪紙", "title": "大家要的作業，簡單款牽手小羊來了，羊年剪羊祝大家喜氣洋洋 #剪紙 #兒童剪紙 #非遺文化 #剪紙教程 #羊", "channel": "Jim Anderson"}, {"id": "oYvrQNNdG38", "short": true, "len": "Shorts", "secs": 45, "cat": "春聯與剪紙", "mats": ["紅紙", "彩色筆"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "新年福字 2027羊年福字這樣寫簡單又好看，快帶孩子試一試，春節貼上自己寫的福字成就感滿滿！ #羊年福字 #新年手工 #親子手工 #幼兒園手工 #新年福字", "channel": "dominic kingsside"}, {"id": "tSxSeEbi5fM", "short": true, "len": "Shorts", "secs": 45, "cat": "春聯與剪紙", "mats": ["紅紙", "彩色筆"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "創意羊年「福」字，可延伸為寫春聯活動", "title": "2027羊年創意福字來啦！簡單好上手，快陪孩子一起畫起來🧧 #新年福字 #羊年福字 #寫福字", "channel": "大萌的神奇畫筆"}, {"id": "xtvLdl20EVs", "short": false, "len": "8:02", "secs": 482, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "中", "lang": "中文", "note": "", "title": "👐DIY👐 羊來了！2027羊年紅包袋 🐏｜新年手作｜小羊紅包摺紙 詳細教學｜新年紅包手工｜Origami Sheep/Goat Paper Envelope DIY｜New Year Crafts", "channel": "Easy Note Origami 便條摺學"}, {"id": "wOBIeq7LIGk", "short": false, "len": "5:41", "secs": 341, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "羊年摺紙紅包｜可愛吉祥的新年紅包 DIY｜未年の折り紙ぽち袋・かわいい羊のお年玉袋", "channel": "粿兒摺紙 Gueler origami"}, {"id": "PuZWUoe4i0M", "short": false, "len": "6:06", "secs": 366, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "羊年摺紙2027｜可愛小羊造型紅包，自己動手摺出新年祝福！", "channel": "粿兒摺紙 Gueler origami"}, {"id": "_3vwtEJye50", "short": false, "len": "12:09", "secs": 729, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "", "title": "【新年摺紙】簡單又可愛的小羊紅包袋摺法 | 2027年新年手工 | Origami Sheep Red Envelope | 未年折り紙 羊のポチ袋の折り方", "channel": "折紙手工 Hello Origami"}, {"id": "jGnn5daQBSQ", "short": false, "len": "4:30", "secs": 270, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年摺紙紅包袋｜折り紙で作る羊のお年玉袋・未年の折り紙", "channel": "小礫紙屑實驗室"}, {"id": "ptYYIQ0V12A", "short": false, "len": "4:18", "secs": 258, "cat": "紅包袋", "mats": ["紅包袋"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "用現成紅包袋摺出生肖羊，回收舊紅包袋再利用", "title": "【紅包摺紙DIY】12生肖系列之❼羊｜ひつじ｜How to make a Goat / Sheep with Red Packet 🧧", "channel": "ANGPOW STORY紅包故事"}, {"id": "zyJGoKxzN_I", "short": false, "len": "4:37", "secs": 277, "cat": "紅包袋", "mats": ["色紙", "紅紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "中文", "note": "非羊造型，抽錢機關紅包，可自行加上小羊圖案", "title": "糖果造型紅包！抽錢紅包袋 DIY 小教學｜DIY Paper Candy Money Gift Box", "channel": "詹詹TV"}, {"id": "tDBKx9Zdqwk", "short": false, "len": "32:54", "secs": 1974, "cat": "紅包袋", "mats": ["布", "縫紉機"], "aud": ["青少年與成人", "長輩與社區"], "diff": "難", "lang": "中文", "note": "布作紅包袋，適合社區縫紉班", "title": "清秀佳人布坊 - 手作教學 - 羊羊得意紅包袋", "channel": "RUBY YEH"}, {"id": "yabuutYyvWw", "short": false, "len": "28:08", "secs": 1688, "cat": "紅包袋", "mats": ["布", "棉繩", "縫紉機"], "aud": ["青少年與成人", "長輩與社區"], "diff": "難", "lang": "中文", "note": "", "title": "~吉米兒~手作教學--綿綿羊紅包袋(棉繩立體耳朵) Year of the Sheep Red Envelope Bag", "channel": "吉米兒生活創意館"}, {"id": "GGxltLNbdjc", "short": false, "len": "7:18", "secs": 438, "cat": "燈籠", "mats": ["紅包袋", "釘書機"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "紅包袋組合燈籠，適合元宵前社區活動", "title": "转运纳福 🏮 羊年红包灯笼 | Year of the Goat angpao Lantern#hongbao #envelope #diy #chineselantern #灯笼 #手工diy", "channel": "Esme Lim"}, {"id": "Ewsn5grGZE0", "short": false, "len": "4:01", "secs": 241, "cat": "燈籠", "mats": ["材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "廠商材料包組裝示範，大量採購前可先參考", "title": "成堡國際 - 2027小太羊小提燈 步驟教學", "channel": "成堡兒童美術用品"}, {"id": "NcA9jOU06oA", "short": false, "len": "9:46", "secs": 586, "cat": "燈籠", "mats": ["材料包"], "aud": ["國小", "親子"], "diff": "中", "lang": "中文", "note": "", "title": "2027羊燈籠", "channel": "DIYSTATION YISHIN"}, {"id": "a71smDF35d8", "short": false, "len": "4:46", "secs": 286, "cat": "燈籠", "mats": ["紅包袋", "釘書機"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "非羊造型的紅包燈籠基本款", "title": "《過年春節系列》 Chinese New Year Red Packet Decoration Lantern DIY Tutorial 新年佈置手工 利是封紅包燈籠做法 CNY craft", "channel": "Andy Su"}, {"id": "cHU2-W6cDhk", "short": false, "len": "3:42", "secs": 222, "cat": "黏土", "mats": ["輕黏土"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "綿羊輕黏土教學｜簡單黏土教學 ｜綿羊｜clay sheep｜羊｜clay｜粘土｜DIY", "channel": "栗子糖"}, {"id": "iBg4KH3L2dQ", "short": false, "len": "2:51", "secs": 171, "cat": "黏土", "mats": ["輕黏土"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "超Q黏土小羊DIY！小朋友也能學的手作教學｜Cute Clay Sheep Craft Tutorial", "channel": "栗子糖"}, {"id": "_YDdRBlkZqI", "short": false, "len": "1:57", "secs": 117, "cat": "黏土", "mats": ["輕黏土", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "廠商材料包示範", "title": "【新年 Lunar New year】福羊掛飾｜福氣滿滿的羊年捏塑｜Craft for Kids、Kidults｜美勞DIY教材", "channel": "魁風文化事業有限公司"}, {"id": "5H50VdOPaZ4", "short": false, "len": "1:50", "secs": 110, "cat": "黏土", "mats": ["輕黏土", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "廠商材料包示範", "title": "【新年New Year】井字福羊掛飾+3色土｜新年超輕土創作｜Craft for Kids｜美勞DIY教材", "channel": "魁風文化事業有限公司"}, {"id": "g-iyfyUGb7A", "short": false, "len": "2:22", "secs": 142, "cat": "黏土", "mats": ["輕黏土", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "廠商材料包示範", "title": "【新年 Lunar New year】羊花花掛飾｜新年輕黏土捏塑｜Craft for Kids、Kidults｜美勞DIY教材", "channel": "魁風文化事業有限公司"}, {"id": "bG3hAqvz0Qk", "short": false, "len": "2:07", "secs": 127, "cat": "黏土", "mats": ["輕黏土", "材料包"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "廠商材料包示範", "title": "【新年Lunar New Year】羊年發財抽屜盒+3色土｜財運滾滾的發財盒｜Craft for Kids、Kidults｜美勞DIY教材", "channel": "魁風文化事業有限公司"}, {"id": "DU4m55ChEac", "short": false, "len": "3:29", "secs": 209, "cat": "黏土", "mats": ["輕黏土"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "綿羊 | 黏土教學 | 親子手作DIY | 親子互動 | Clay 점토", "channel": "FOOD MAN TV - FOOD超人兒童頻道"}, {"id": "1lHsANaQ0Ko", "short": false, "len": "1:08", "secs": 68, "cat": "黏土", "mats": ["輕黏土"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "手工做一只小羊，可爱又简单【动物粘土教程】How to make a sheep wih clay | Simple Animal Clay Tutorial", "channel": "镜子的粘土世界Clay Crafts"}, {"id": "pMw0PhihdAU", "short": false, "len": "10:16", "secs": 616, "cat": "黏土", "mats": ["輕黏土"], "aud": ["國小", "親子"], "diff": "中", "lang": "中文", "note": "", "title": "【小象美學教室】把可愛小羊捏出來！黏土手作一起玩 🐑✨", "channel": "Otto2藝術美學官方頻道"}, {"id": "R2B3Yoc5Pt0", "short": false, "len": "1:32", "secs": 92, "cat": "黏土", "mats": ["輕黏土", "紙杯"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "小羊筆筒，做完可以帶回家使用", "title": "#輕黏土diy手作#超簡單的小羊筆筒教學來啦", "channel": "· Chillis"}, {"id": "fNvwweidBME", "short": false, "len": "19:28", "secs": 1168, "cat": "黏土", "mats": ["輕黏土", "繪本"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "先說繪本《綿羊孵蛋》再做黏土，故事加手作一次完成", "title": "《綿羊孵蛋》＋DIY黏土綿羊教學", "channel": "MrGrimmpress"}, {"id": "WTojN22MWqI", "short": true, "len": "Shorts", "secs": 45, "cat": "黏土", "mats": ["輕黏土"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "2027羊年就要到了，用超輕粘土搓搓搓，就可以做出一隻可愛的小羊，既簡單又好看，小朋友自己就能做，帶孩子做出屬於他自己的小羊吧❤️ #真實生活分享計劃 #寶媽居家低成本帶娃 #早教還能這麼做", "channel": "Peter Smith"}, {"id": "1HhvaBavne4", "short": false, "len": "8:05", "secs": 485, "cat": "毛線棉花與布作", "mats": ["毛線", "厚紙板"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "中文", "note": "免棒針免鉤針，兩種做法", "title": "No Knitting! Just Yarn & Your Fingers 🧶 2 Easy Ways to Make Cute Sheep 🐑 Symbol of 2027", "channel": "NataliDoma DIY"}, {"id": "71d3bOi0PKU", "short": false, "len": "10:28", "secs": 628, "cat": "毛線棉花與布作", "mats": ["毛線", "叉子"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "中文", "note": "用叉子繞毛線球，工具取得容易", "title": "You won't believe it! I Made 50 Cute Sheep with Just a Fork and SOLD them all! 😱🐑", "channel": "Merry Craft"}, {"id": "NMVFF5Bh5SU", "short": false, "len": "8:02", "secs": 482, "cat": "毛線棉花與布作", "mats": ["毛線"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "英文", "note": "", "title": "🐑 Symbol of the Year! 🧶 Diy Sheep Yarn Pom Pom 🐑", "channel": "Art IDEA"}, {"id": "WYG_B8VlMO8", "short": false, "len": "8:57", "secs": 537, "cat": "毛線棉花與布作", "mats": ["毛線"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "英文", "note": "", "title": "I made the cutest little soft yarn sheep;🐑 a super easy pom‑pom DIY ✨", "channel": "Narges Crafts"}, {"id": "_f8_gG-g8Os", "short": false, "len": "1:42", "secs": 102, "cat": "毛線棉花與布作", "mats": ["毛線球", "不織布"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Pom Pom Sheep", "channel": "One Little Project"}, {"id": "lJSZWA037y4", "short": false, "len": "6:16", "secs": 376, "cat": "毛線棉花與布作", "mats": ["不織布", "針線"], "aud": ["青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "2015 羊年作品，「大吉大利」吊飾今年可再用", "title": "不織布手作 羊年大吉大利吊飾", "channel": "Mei Margaret"}, {"id": "3EJfoeIem4s", "short": false, "len": "2:27", "secs": 147, "cat": "毛線棉花與布作", "mats": ["不織布", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "免針線、背膠材料包示範", "title": "🐑 羊年不織布掛飾DIY材料包 ✨｜免針線、撕開即貼！小朋友都能輕鬆上手的新春裝飾 🧧｜Doo Workshop | 第170集", "channel": "Doo Workshop"}, {"id": "Fc2_rKRYXLc", "short": false, "len": "2:34", "secs": 154, "cat": "毛線棉花與布作", "mats": ["不織布", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "【新年手作】🐑羊年不織布掛飾 DIY 材料包 | ✨自帶背膠！🧧零失敗親子新年裝飾教學 | Doo Workshop | 第172集", "channel": "Doo Workshop"}, {"id": "_OpCefOLyl8", "short": false, "len": "0:50", "secs": 50, "cat": "毛線棉花與布作", "mats": ["襪子", "材料包"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "免縫襪子娃娃材料包", "title": "【好時光玩手作】幸福暖洋羊｜免縫襪子娃娃DIY材料包製作教學・羊年九色祝福 No Sew Sock Doll", "channel": "好時光玩手作（卡哇依襪娃娃）"}, {"id": "4wKJI0Z0oxw", "short": false, "len": "1:32", "secs": 92, "cat": "毛線棉花與布作", "mats": ["羊毛", "戳針"], "aud": ["青少年與成人"], "diff": "中", "lang": "中文", "note": "戳針尖銳，不建議國小中年級以下", "title": "【精簡版】羊毛氈－綿羊頭 Wool felting-Sheep | Life樂生活", "channel": "Life Lab - Make Your Life Better"}, {"id": "VLuMXtkIXZY", "short": false, "len": "6:51", "secs": 411, "cat": "毛線棉花與布作", "mats": ["羊毛", "戳針"], "aud": ["青少年與成人"], "diff": "中", "lang": "中文", "note": "羊毛氈基本功，上課前先給學員看", "title": "【毛起來玩】羊毛氈戳針正確使用方式&如何捲緊並戳刺羊毛", "channel": "毛起來玩-羊毛氈教室"}, {"id": "jSDymVYvRYk", "short": false, "len": "13:26", "secs": 806, "cat": "毛線棉花與布作", "mats": ["毛線", "鉤針"], "aud": ["青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "", "title": "羊年吉祥話 ＃小羊鉤針編織法 ＃手工藝", "channel": "Diy Chen"}, {"id": "MWTLUWhWgew", "short": false, "len": "14:08", "secs": 848, "cat": "毛線棉花與布作", "mats": ["毛根"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "非羊造型的毛根新年牆面掛飾", "title": "扭扭棒│牆面掛飾│新年春節裝飾│DIY│Twisting Stick│Chinese New Year│Spring Festival Decorations│", "channel": "YuJi 滴哎歪 (D-I-YuJi Atelier)"}, {"id": "XhfrYDrOdw4", "short": false, "len": "1:00", "secs": 60, "cat": "毛線棉花與布作", "mats": ["棉球", "圖畫紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "中文", "note": "棉球黏貼，小班也能完成", "title": "DIY 美勞 - 寶寶立體畫—棉球小羊 DIY Baa Baa Cotton Sheep", "channel": "歐的樂星球 O's Fun Planet"}, {"id": "s8qD07guch0", "short": false, "len": "1:01", "secs": 61, "cat": "毛線棉花與布作", "mats": ["棉花", "圖畫紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "用棉花制作的绵羊，将羊咩咩玩出新创意", "channel": "DIY Series【手工系列】"}, {"id": "MUQdVw4CXBs", "short": true, "len": "Shorts", "secs": 45, "cat": "毛線棉花與布作", "mats": ["棉花", "紅紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "羊年手工做起來，用枕頭裡的棉花做一個喜慶又可愛的羊年小掛件 #親子手工#幼兒園手工 #手工diy#元旦手工", "channel": "Travis Castro"}, {"id": "YYBcSEN5gIo", "short": false, "len": "3:10", "secs": 190, "cat": "紙藝與回收材料", "mats": ["色紙", "材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "【新年 Lunar New year】羊年新年美勞｜動動手DIY迎新春｜Craft for Kids、Kidults｜美勞DIY教材", "channel": "魁風文化事業有限公司"}, {"id": "tOg8xXXbic4", "short": false, "len": "2:11", "secs": 131, "cat": "紙藝與回收材料", "mats": ["材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "幼兒園新年材料包示範", "title": "［奇特頻道］#167《喜氣羊羊》新年材料包 新年美勞 新年diy 春節美勞 春節手作 幼兒園新年 過年材料包 新年親子DIY", "channel": "奇特Diy創意親子遊戲"}, {"id": "QvPE-_pMMUY", "short": false, "len": "1:45", "secs": 105, "cat": "紙藝與回收材料", "mats": ["材料包"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "幼兒園新年材料包示範", "title": "［奇特頻道］#168《快樂飛羊》新年材料包 新年美勞 新年diy 春節美勞 春節手作 幼兒園新年 過年材料包 新年親子DIY", "channel": "奇特Diy創意親子遊戲"}, {"id": "ZQMajj0KH1o", "short": false, "len": "9:17", "secs": 557, "cat": "紙藝與回收材料", "mats": ["蛋盒", "棉花"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "英文", "note": "蛋盒回收再利用", "title": "The Cutest Sheep Ever! 🐑 Easy Egg Carton Craft for Symbol of the Year! ✨️♥️", "channel": "Zad Crafts"}, {"id": "pHdahG74J2k", "short": false, "len": "0:58", "secs": 58, "cat": "紙藝與回收材料", "mats": ["衛生紙捲筒", "棉花"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "「手工DIY」 紙巾筒不要丟掉！做成小羊肖恩毛絨玩具吧 ！ 伶可家族小葩 Lingco Family xiaopa", "channel": "伶可家族小葩 Lingco Family Xiaopa"}, {"id": "_JS5pFemrFY", "short": false, "len": "0:34", "secs": 34, "cat": "紙藝與回收材料", "mats": ["紙盤", "棉球"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "How to Make a Paper Plate Sheep Craft for Kids", "channel": "Taming Little Monsters"}, {"id": "LtWGK009CBw", "short": false, "len": "1:33", "secs": 93, "cat": "紙藝與回收材料", "mats": ["棉球", "冰棒棍"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "做成棒偶，可接著演故事", "title": "Cotton Ball Sheep Craft | Easy Sheep Puppet for Spring", "channel": "One Little Project"}, {"id": "784D0X5UoAU", "short": false, "len": "1:39", "secs": 99, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Super Easy Paper Sheep Craft", "channel": "Easy Peasy and Fun"}, {"id": "OCR86CrW7tI", "short": false, "len": "1:41", "secs": 101, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Paper Rosette Sheep Craft - Easter craft idea", "channel": "Easy Peasy and Fun"}, {"id": "3m-HR4vX_k8", "short": false, "len": "3:41", "secs": 221, "cat": "紙藝與回收材料", "mats": ["冰棒棍", "棉球"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Easy Craft Stick & Cotton Ball Sheep Craft - Quick and so cute!", "channel": "Craft Club for Kids"}, {"id": "71jbIl3vwKc", "short": false, "len": "1:47", "secs": 107, "cat": "紙藝與回收材料", "mats": ["圖畫紙", "棉花"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "【綿羊創意畫】百變綿羊創意畫作，簡單打造屬於你的羊羊牧場！Creative Sheep Art&Craft DIY Activitiy Ideas for Kids.", "channel": "多元創思文化事業有限公司"}, {"id": "R265fmIxMTg", "short": false, "len": "0:46", "secs": 46, "cat": "紙藝與回收材料", "mats": ["紙盤", "棉球"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "新年小羊面具，可接著玩角色扮演", "title": "How to make a sheep mask for Chinese New Year", "channel": "Kidspot"}, {"id": "sZcwaPJosVY", "short": false, "len": "0:31", "secs": 31, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "小羊頭冠，適合拍團體照", "title": "Year of the Goat Crown Craft for Kids | Chinese New Year 2027 | Printable Lunar New Year Craft", "channel": "10 Minutes of Quality Time"}, {"id": "V-q1sL4q3gA", "short": false, "len": "0:30", "secs": 30, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Goat Mask Craft for Kids | Chinese New Year 2027 | Year of the Goat Printable", "channel": "10 Minutes of Quality Time"}, {"id": "TbxG7bggFLY", "short": false, "len": "2:00", "secs": 120, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "2027 Chinese New Year Paper craft - Happy Sheep Happy Year", "channel": "YP Lu"}, {"id": "CSUK-M8iAzQ", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "简单好做的羊年手工三羊开泰来啦", "channel": "EvanXGL ElDavis"}, {"id": "6BAj0xdormk", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "羊年喜羊羊，三羊開泰元旦新年掛飾，簡單又好看，帶小朋一起來試試吧 #過年掛件裝飾新年裝飾 #羊年手工 #親子手工#幼兒園手工", "channel": "Kenneth Cabrera"}, {"id": "RH237uvQbh4", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["水果網套"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "水果網套回收做羊毛", "title": "家裡的水果網不要扔，和孩子做好看的羊年手工，新年掛飾吧 #親子手工 #幼兒手工 #兒童創意手工 #羊年手工 #新年手工", "channel": "Raymond Garcia"}, {"id": "FQNnMJrO6og", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "羊年喜洋洋，用彩紙做好看的羊年元旦新年掛飾，簡單有好看，快來試試吧 #新年氛圍感掛飾 #元旦新年主題手工 #幼兒園手工 #親子手工", "channel": "Kenneth Cabrera"}, {"id": "Q1MFyOekxos", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "中文", "note": "撕貼畫，不用剪刀", "title": "羊年快到了，帶孩子一起撕紙製作可愛的小羊吧 #手工diy #親子手工 #新年手工", "channel": "Raymond Garcia"}, {"id": "Vab2KYIK07g", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙", "紙盤"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "新年來了，一起做羊年手工，可愛的搖擺小羊 #手工diy #幼兒園手工 #親子手工 #新年手工", "channel": "Steve Cummings"}, {"id": "4iz2-LFodP4", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "新年手工安排上，立體小羊掛飾超喜慶✨做法簡單，掛在家裡很有氛圍感，年味十足！ #新年手工 #手工diy #親子手工 #手工燈籠", "channel": "Travis Castro"}, {"id": "J7RY8nxrJ_0", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "羊年手工畫 2027羊年到了，用彩紙邊角料就能做一幅簡單又好看的羊年主題手工畫，可愛又有創意快來動手試試吧！ #羊年主題畫 #新年繪畫 #手工畫 #創意兒童畫 #ππ星手繪", "channel": "Travis Castro"}, {"id": "HQE08vzxBy8", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["紙盤"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "🐐 Cute Paper Plate Goat Craft | Chinese New Year 2027 DIY", "channel": "Crafty Bee"}, {"id": "rohGKjJteNY", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["棉球"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Cotton Ball Sheep Craft 🐑", "channel": "One Little Project"}, {"id": "nD7dbzdokBI", "short": true, "len": "Shorts", "secs": 45, "cat": "紙藝與回收材料", "mats": ["紙盤"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Paper Plate Sheep Craft 🐑🐑", "channel": "artsandcrafts4kids"}, {"id": "IreP3Rs_cZw", "short": false, "len": "1:36", "secs": 96, "cat": "卡片與繪畫", "mats": ["卡紙", "印章"], "aud": ["國小", "青少年與成人"], "diff": "易", "lang": "中文", "note": "", "title": "【慕蓋章】2027羊年賀年卡製作", "channel": "慕手工"}, {"id": "hf3BAb9mgug", "short": false, "len": "3:56", "secs": 236, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["國小", "青少年與成人"], "diff": "易", "lang": "英文", "note": "", "title": "DIY Year of the Goat greeting card", "channel": "The Star"}, {"id": "Zo9IiTwK1wI", "short": false, "len": "0:30", "secs": 30, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "Surprise Folding Goat Card | Chinese New Year 2027 Craft for Kids | Year of the Goat Printable", "channel": "10 Minutes of Quality Time"}, {"id": "fhOeUaQOYm0", "short": false, "len": "5:04", "secs": 304, "cat": "卡片與繪畫", "mats": ["卡紙", "紅紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "中文", "note": "非羊造型的立體春字賀卡", "title": "春节手工贺卡，立体春剪纸（新年快乐，恭喜发财）[Origami] Happy Chinese New Year Card Simple | DIY Chinese New Year Tradition", "channel": "手工折纸 Origami-Easy"}, {"id": "kTt0Iid6YFE", "short": false, "len": "5:35", "secs": 335, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "跟著一筆一筆畫，英語課也能用", "title": "How To Draw A Cute Cartoon Goat", "channel": "Art for Kids Hub"}, {"id": "W4qfZVrrbDg", "short": false, "len": "6:00", "secs": 360, "cat": "卡片與繪畫", "mats": ["圖畫紙", "棉花"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "粵語", "note": "", "title": "［幼兒繪畫教學］齊來製作3D綿羊畫**附加綿羊簡筆畫教學**", "channel": "蛋蛋教室egg egg channel"}, {"id": "Qk5jfMcsfDw", "short": false, "len": "1:07", "secs": 67, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "超簡單的綿羊簡筆劃，馬住畫一畫吧！", "channel": "千千简笔画 -coloring videos-coloring drawing"}, {"id": "qoFJxqnIX80", "short": false, "len": "1:26", "secs": 86, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "山羊简笔画，教你画一只可爱的卡通山羊，简笔画视频教程", "channel": "我愛簡筆畫  How To Draw"}, {"id": "xTJT9gp4Opk", "short": false, "len": "3:36", "secs": 216, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "How to draw Zodiac Sheep?| Children's Cartoon ｜Sheep Easy Draw Tutorial十二生肖羊简笔画", "channel": "千千简笔画 -coloring videos-coloring drawing"}, {"id": "JCySVrDCOaE", "short": false, "len": "2:22", "secs": 142, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "2027 羊年新年歌加舞蹈，可當活動開場或成果發表", "title": "2027 新年歌 我愛羊年 咩咩咩 I love the Year of the Sheep 舞蹈完整版 新年舞 廣場舞 賀歲歌 新年歌曲 TIKTOK抖音舞【 #波波星球泡泡哥哥bobopopo 】", "channel": "波波星球泡泡哥哥BoboPopo"}, {"id": "Filg2UyP4u0", "short": false, "len": "6:14", "secs": 374, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "生肖羊的由來，適合當手作課的引起動機", "title": "生肖羊的故事（上） | 十二生肖傳說 | 羊的來歷 | 中國民間故事 | 兒童繪本 | Ellabook", "channel": "Ellabook-咿啦看書 動畫繪本故事"}, {"id": "qAna4oPVPnc", "short": false, "len": "7:11", "secs": 431, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "【東雨品格繪本】EP20《十二生肖的故事》｜兒童故事繪本｜睡前故事", "channel": "東雨文化Tony Culture"}, {"id": "daMl_Lpirko", "short": false, "len": "8:31", "secs": 511, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "【偽動畫故事】十二生肖的故事 | The story of the Chinese Zodiac | 傳頌已久的民間故事 - 粵語", "channel": "采姐姐的故事王國 Lillian's Story Kingdom"}, {"id": "0tVcjLVah9k", "short": false, "len": "3:12", "secs": 192, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "十二生肖歌⎮⎮幼儿律动⎮儿童舞蹈⎮Chinese Zodiac Animals Song⎮English Sub⎮Kids Dance", "channel": "米宝星 Mibao Star"}, {"id": "aaR1gmz96j0", "short": false, "len": "3:56", "secs": 236, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "歡樂谷【專輯11】►  02 . 十二生肖【完整版MV】親子唱跳歌曲｜兒歌童謠｜兒童律動｜幼兒舞蹈｜小孩音樂曲目｜帶動唱｜電視台｜跳舞【親子台｜官方HD】#momokids", "channel": "momokids親子台"}, {"id": "7DP8sNiRxq8", "short": false, "len": "1:37", "secs": 97, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "中文", "note": "", "title": "新年來了排隊囉 （十二生肖歌）/ YO-HO中文兒歌", "channel": "YO-HO 中文兒歌 ⚜️ Chinese Songs for Children 🐳"}, {"id": "UPWxVWAeowg", "short": false, "len": "8:13", "secs": 493, "cat": "團康與活動", "mats": [], "aud": ["青少年與成人", "長輩與社區", "親子"], "diff": "易", "lang": "中文", "note": "過年家庭、社區都能玩的團康", "title": "爆笑！團康遊戲！60歲長輩也能玩 過年必備", "channel": "小資女楊雯雯Heygirl"}, {"id": "wMZ8qqerW8c", "short": false, "len": "3:20", "secs": 200, "cat": "團康與活動", "mats": ["投影設備"], "aud": ["國小"], "diff": "易", "lang": "中文", "note": "點開即玩的新年互動遊戲，適合課堂暖身", "title": "新年中文互動遊戲 | 農曆新年篇 | 5秒定律 3 | 考反應  | 點開即玩", "channel": "山山教室 Shan‘s Classroom"}, {"id": "Qvd47xfxOhI", "short": false, "len": "12:54", "secs": 774, "cat": "團康與活動", "mats": [], "aud": ["長輩與社區"], "diff": "易", "lang": "中文", "note": "社區關懷據點實際帶領紀錄", "title": "112 泗洲社區關懷據點~健康促進團康/延緩團康112.01.30", "channel": "LEO 明安"}, {"id": "pjotoGRx_Ko", "short": false, "len": "2:46", "secs": 166, "cat": "團康與活動", "mats": [], "aud": ["長輩與社區"], "diff": "易", "lang": "中文", "note": "社區據點新年賀歲健康操", "title": "米菲老師/社區健康促進帶領010/新年賀歲據點版/景行區民活動中心", "channel": "米菲（米菲）"}, {"id": "_W0_rXG-u4M", "short": false, "len": "13:35", "secs": 815, "cat": "團康與活動", "mats": [], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "", "title": "親子學習活動_新年到.....", "channel": "行天宮文教發展促進基金會財團法人"}, {"id": "W87T6LHfeSI", "short": false, "len": "0:39", "secs": 39, "cat": "團康與活動", "mats": [], "aud": ["幼兒園"], "diff": "易", "lang": "中文", "note": "", "title": "【2019春節特輯】體能遊戲", "channel": "童心園"}, {"id": "KNEy1E0o48Q", "short": false, "len": "1:51", "secs": 111, "cat": "團康與活動", "mats": ["圖卡"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "中文", "note": "虎年設計的遊戲，把老虎換成小羊即可沿用", "title": "虎年小遊戲  老虎穿新衣｜適合3.5歲以上｜治療師的腦力遊戲室", "channel": "KidPro醫學級兒童發展教育團隊-恬兒職能治療師"}, {"id": "7aYgeS3axkg", "short": true, "len": "Shorts", "secs": 45, "cat": "團康與活動", "mats": ["棉球", "紙箱"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "做完小羊接著玩跳躍遊戲", "title": "🐏🐑 Fluffy Cotton Sheep Jumping Game | Kids Craft Activity #Shorts #funny #viralshorts #cartoon #diy", "channel": "Playful Puzzle"}, {"id": "0qyAzrDluAY", "short": false, "len": "5:49", "secs": 349, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子", "長輩與社區"], "diff": "易", "lang": "日文", "note": "日本摺紙作家，有語音解說、一張紙完成", "title": "【折り紙1枚】お正月 簡単 可愛い ひつじの折り方（音声解説付き）", "channel": "おりがみの時間【折り紙作家】"}, {"id": "NRikmDVkeSI", "short": false, "len": "2:05", "secs": 125, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "日文", "note": "只摺羊臉，兩分鐘完成，可貼在賀卡上", "title": "【折り紙】ひつじのかおの折り方｜来年2027年は未年 年賀状やお正月飾りに", "channel": "簡単!おりがみレッスン"}, {"id": "adBQ8qUXHRk", "short": false, "len": "8:34", "secs": 514, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "日文", "note": "", "title": "【動物の折り紙】1枚で可愛いひつじの折り方音声解説付/たつくり", "channel": "たつくりのおりがみ"}, {"id": "PU-Lsj7wweo", "short": false, "len": "11:59", "secs": 719, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "日文", "note": "標題註明適合初學者與高齡者", "title": "【簡単折り紙】1枚で可愛いひつじの折り方🐑初心者・高齢者向け・子供の工作｜How to make paper Sheep | Origami　摺紙 綿羊　종이접기　未年　ひつじ　ヒツジ　羊　2027", "channel": "Origami hana's channel"}, {"id": "rCCzWcn1W3c", "short": false, "len": "12:00", "secs": 720, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "日文", "note": "", "title": "【折り紙】超簡単！可愛いひつじの折り方🐑1枚で子供も作れる動物｜How to make paper Sheep | Origami Sheep　摺紙 綿羊　양　未年　干支　ヒツジ　羊　2027年", "channel": "Origami hana's channel"}, {"id": "B_4Dijz4kqw", "short": false, "len": "4:03", "secs": 243, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "日文", "note": "", "title": "【おりがみ】 折り紙　ひつじ　動物　干支　可愛い　簡単", "channel": "ORIGAMIーBREAK オリガミブレイク"}, {"id": "We2_hS4tGgw", "short": false, "len": "13:05", "secs": 785, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "日文", "note": "羊造型不倒翁，日本新年吉祥物", "title": "【折り紙】ひつじだるま", "channel": "創作折り紙 カミキィkamikey origami"}, {"id": "N8YryM7lsEk", "short": false, "len": "6:11", "secs": 371, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "日文", "note": "十二生肖不倒翁系列的羊", "title": "【正月折り紙】十二干支だるまの折り方🎍Origami Sheep Daruma　未年　ひつじ　羊　だ子・丑・寅・卯・辰・巳・午・未・申・酉・戌・亥　摺紙 達摩 종이접기 달마 折纸　十二生肖　おりがみ", "channel": "Origami hana's channel"}, {"id": "ZzavhS8sMtM", "short": false, "len": "13:30", "secs": 810, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "中", "lang": "日文", "note": "2027 未年生肖擺飾", "title": "【簡単・折り紙】2027年 未年（羊・ひつじ）の干支飾り。", "channel": "折り紙・紙工作・ペーパークラフト ぴのアート Origami and Paper Craft"}, {"id": "XENSYpcYwlo", "short": false, "len": "20:23", "secs": 1223, "cat": "摺紙", "mats": ["色紙"], "aud": ["青少年與成人", "長輩與社區"], "diff": "中", "lang": "日文", "note": "可站立擺飾", "title": "【折り紙】 立てて飾れる『ひつじ』の折り方 ◇Origami How to make Sheep 羊 ヒツジ 動物 2027年 干支 未 だるま◇", "channel": "おりがみぷらざ Origami-plaza"}, {"id": "VDR1hwhiPAA", "short": false, "len": "1:00", "secs": 60, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "日文", "note": "一分鐘快轉、無解說，適合當預告或複習", "title": "【折り紙　早送り1分】ひつじ　十二支　干支　年賀状　１枚　origami   未年 sheep *解説なし* 🐏　2027", "channel": "sun 0938"}, {"id": "4cE5VTijOvc", "short": false, "len": "7:16", "secs": 436, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子", "青少年與成人"], "diff": "中", "lang": "韓文", "note": "韓國稱 2027 為「紅羊年」，用紅色紙摺", "title": "2027 붉은 양 종이접기  2027 Origami Red Sheep", "channel": "SangolCraft"}, {"id": "Wr3AQg370pc", "short": false, "len": "7:34", "secs": 454, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "中", "lang": "韓文", "note": "連數字 2027 一起摺", "title": "🐑2027년 양띠 종이접기🐑 숫자 2027까지 직접 만들어요 Happy new year", "channel": "오종이접기"}, {"id": "n-oXFjCWDy0", "short": false, "len": "8:09", "secs": 489, "cat": "摺紙", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "韓文", "note": "", "title": "쉬운 양 종이접기 #sheep origami #어린양 #입체동물", "channel": "베리베리튜브"}, {"id": "pGFh0EmgDL0", "short": false, "len": "3:01", "secs": 181, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "韓文", "note": "", "title": "동물(양) 머리 종이접기(how to make a sheep)", "channel": "TOP Paper"}, {"id": "Y2Mr3NYJfJs", "short": false, "len": "2:43", "secs": 163, "cat": "摺紙", "mats": ["色紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "西班牙文", "note": "", "title": "🐑 OVEJA de papel - Guía de origami paso a paso", "channel": "Manualidades Play"}, {"id": "0HwPpGVqdt0", "short": false, "len": "8:33", "secs": 513, "cat": "紅包袋", "mats": ["色紙"], "aud": ["國小", "親子", "長輩與社區"], "diff": "易", "lang": "日文", "note": "日本壓歲錢袋（ポチ袋），一張色紙摺成小羊", "title": "【 お正月 折り紙 】 折り紙1枚 簡単 可愛い ひつじのポチ袋 折り方", "channel": "あおいの折り紙 Aoi's origami"}, {"id": "wqYLEuxfMwA", "short": false, "len": "17:32", "secs": 1052, "cat": "毛線棉花與布作", "mats": ["花紙", "紙繩"], "aud": ["青少年與成人", "長輩與社區"], "diff": "中", "lang": "日文", "note": "用花紙做毛茸茸小羊與迷你注連繩，日本新年門飾", "title": "[お正月飾り] お花紙で作る！もふもふ羊とミニしめ縄の作り方（音声解説あり）｜2027年 干支・未年", "channel": "やまもとえみこペーパーデコレーション"}, {"id": "3FTKxoENHZk", "short": false, "len": "4:00", "secs": 240, "cat": "毛線棉花與布作", "mats": ["毛線", "厚紙板"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "日文", "note": "繞毛線做小羊吊飾", "title": "🧶ぐるぐる巻いて作ります🐑簡単可愛い羊のマスコット/セリアひつじごっこ/未年の飾り/羊のオーナメント#christmasornament#sheepornament", "channel": "花とあそぶ 暮らし*Flower note*"}, {"id": "X-xXpd7jCXs", "short": false, "len": "4:47", "secs": 287, "cat": "毛線棉花與布作", "mats": ["毛線"], "aud": ["國小", "親子", "青少年與成人"], "diff": "易", "lang": "日文", "note": "", "title": "あれ、２ひきいない。毛糸のポンポンでモコモコひつじ作り！　making sheep of yarn.", "channel": "かっぱ/kappa"}, {"id": "cqe3tYCxotM", "short": false, "len": "8:14", "secs": 494, "cat": "毛線棉花與布作", "mats": ["毛線"], "aud": ["國小", "青少年與成人", "長輩與社區"], "diff": "易", "lang": "英文", "note": "免編織、免針", "title": "I Made the Cutest Little Sheep! 🐑✨ Adorable DIY Decoration Anyone Can Make!", "channel": "Craftube DIY"}, {"id": "ymvCTzJW92k", "short": false, "len": "2:34", "secs": 154, "cat": "毛線棉花與布作", "mats": ["毛線", "鑰匙圈"], "aud": ["國小", "青少年與成人"], "diff": "易", "lang": "韓文", "note": "毛茸茸小羊鑰匙圈", "title": "2027년 양의 해🐑복슬복슬한 양 키링 만들기", "channel": "도토리클래스"}, {"id": "rXS1wOXmyos", "short": false, "len": "42:54", "secs": 2574, "cat": "毛線棉花與布作", "mats": ["毛線", "鉤針"], "aud": ["青少年與成人", "長輩與社區"], "diff": "難", "lang": "英文", "note": "鉤針山羊吊飾，適合社區編織班", "title": "Crochet Goat Ornament Pattern, 2027 Year of the Goat", "channel": "«Knitting School by Kateryna Mushyn»"}, {"id": "dwyyBop6b2g", "short": false, "len": "2:54", "secs": 174, "cat": "紙藝與回收材料", "mats": ["圖畫紙", "蠟筆", "棉花"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "日文", "note": "日本保育員解說，蠟筆加棉花", "title": "ひつじの製作を保育士が解説！クレヨンとわたで簡単に作る方法", "channel": "保育士1年目のトリセツ"}, {"id": "LvJ1Z_nWO1w", "short": false, "len": "5:50", "secs": 350, "cat": "紙藝與回收材料", "mats": ["紙盤", "花紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "日文", "note": "做完可以玩「剃羊毛秀」", "title": "紙皿でモコモコ羊・お花紙・２つの作り方・簡単!!楽しい・羊の毛刈りショー❤︎Easy to make/paper plate craft sheep❤︎#892", "channel": "ミエル キッズ アンド ベビーシットふわふわさん*"}, {"id": "mtYwQpa3hOc", "short": false, "len": "2:07", "secs": 127, "cat": "紙藝與回收材料", "mats": ["圖畫紙"], "aud": ["青少年與成人", "長輩與社區", "國小"], "diff": "易", "lang": "日文", "note": "教室壁面布置，附免費紙型", "title": "「ひつじ」壁面飾りの作り方！無料型紙で簡単！ キャラクター 羊 未  画用紙 工作 壁面装飾 ペーパークラフト paper craft", "channel": "壁面飾り工房"}, {"id": "xWg_CncRbIw", "short": false, "len": "20:14", "secs": 1214, "cat": "紙藝與回收材料", "mats": ["色紙", "圖畫紙"], "aud": ["長輩與社區", "青少年與成人"], "diff": "中", "lang": "日文", "note": "日本日照中心的長者團體壁面創作，紙圈做羊", "title": "【未年・お正月壁面飾り】大小の輪飾りで作る「ひつじのしめ縄」｜介護レク・デイサービスの壁面製作（１月）（高齢者レク　デイ　おりがみ　立体・簡単工作　高齢者施設　医療施設）", "channel": "Cra-Rec Channel"}, {"id": "0EFNPTXA68E", "short": false, "len": "20:33", "secs": 1233, "cat": "紙藝與回收材料", "mats": ["色紙", "圖畫紙"], "aud": ["長輩與社區", "青少年與成人"], "diff": "中", "lang": "日文", "note": "大家一起做紙圈再貼上，立體羊加門松", "title": "【1月壁面飾り】みんなで輪っかを作って貼るだけ！立体ひつじと豪華門松のお正月壁面飾り　Wall Decoration for the Year of the Goat（高齢者レク　デイ　折り紙　簡単）", "channel": "Cra-Rec Channel"}, {"id": "HTOU0NbLdW4", "short": false, "len": "1:19", "secs": 79, "cat": "紙藝與回收材料", "mats": ["色紙", "圖畫紙"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "日文", "note": "富士山配小羊的新年壁面", "title": "【お正月壁面製作】大きな富士山とふわふわ羊の作り方🎍折り紙で簡単！", "channel": "まゆの保育製作"}, {"id": "JhqopW2LUh4", "short": false, "len": "1:46", "secs": 106, "cat": "紙藝與回收材料", "mats": ["棉花", "色紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "韓文", "note": "", "title": "솜으로 꾸미는 양｜아동미술｜종이스프링", "channel": "꼬미쌤TV"}, {"id": "DNezK1nEVKM", "short": false, "len": "0:48", "secs": 48, "cat": "紙藝與回收材料", "mats": ["毛球"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "韓文", "note": "幼幼班五感遊戲", "title": "영아 오감놀이, 폼폼이로 양 가족을 꾸며요", "channel": "꼬미쌤TV"}, {"id": "U1Wvn_aD4I4", "short": false, "len": "1:10", "secs": 70, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "立體山羊紙藝", "title": "3d Goat Paper Craft", "channel": "Red Ted Art (Maggy Woodley)"}, {"id": "wXA-TwzvAy4", "short": false, "len": "3:56", "secs": 236, "cat": "紙藝與回收材料", "mats": ["色紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "How to make Goat | How To Make A Paper Goat Ideas | Goat Paper Craft DIY", "channel": "Cleverly fixed"}, {"id": "EUgTzjkbXHg", "short": false, "len": "8:15", "secs": 495, "cat": "紙藝與回收材料", "mats": ["棉花棒", "紙板"], "aud": ["國小", "親子"], "diff": "易", "lang": "西班牙文", "note": "用棉花棒做羊毛", "title": "OVEJA con bastoncillos * MANUALIDADES faciles para niños", "channel": "Hora de DIY * Hoy No Hay Cole *"}, {"id": "_DQd64hqnWU", "short": false, "len": "5:57", "secs": 357, "cat": "紙藝與回收材料", "mats": ["棉花", "紙板"], "aud": ["國小", "親子"], "diff": "易", "lang": "西班牙文", "note": "", "title": "como hacer una oveja FACIL en casa - ovejita de algodón con una lata reciclada", "channel": "INNOVANDO IDEAS"}, {"id": "23_15ORDdLc", "short": false, "len": "1:57", "secs": 117, "cat": "紙藝與回收材料", "mats": ["紙板", "棉花"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "西班牙文", "note": "", "title": "Ovejita de Cartón y Algodón 🐑 | Manualidad Creativa con Yemet", "channel": "Yemet Arte Kids"}, {"id": "jKwp6KtOCl4", "short": false, "len": "0:51", "secs": 51, "cat": "紙藝與回收材料", "mats": ["顏料", "圖畫紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "手印畫小羊，幼幼班也能做", "title": "Handprint Sheep Craft For Kids", "channel": "Simple Everyday Mom"}, {"id": "5ueEH6Xf4C8", "short": false, "len": "6:10", "secs": 370, "cat": "紙藝與回收材料", "mats": ["顏料", "圖畫紙"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "", "title": "How To Make Handprint Sheep || Handprint Craft Idea || Decorkraft || Lamb || Animal || Fun Activity.", "channel": "DecorKraft"}, {"id": "0frObkkgNnE", "short": false, "len": "1:30", "secs": 90, "cat": "春聯與剪紙", "mats": ["紅紙", "剪刀"], "aud": ["國小", "親子"], "diff": "易", "lang": "英文", "note": "非羊造型的新年剪紙，附免費紙型", "title": "DIY Chinese New Year Decorations || Paper Cutting || Free Template || Spring [春]", "channel": "Toy Train Time"}, {"id": "-MRIY4KEhP8", "short": false, "len": "2:21", "secs": 141, "cat": "春聯與剪紙", "mats": ["圖畫紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "韓文", "note": "韓國新年掛軸（족자），附免費圖稿", "title": "새해 족자 만들기｜2027 정미년 설날 미술｜전통미술｜새해 환경구성｜무료도안", "channel": "아트엠"}, {"id": "WKr795Sy2RQ", "short": false, "len": "6:00", "secs": 360, "cat": "卡片與繪畫", "mats": ["明信片", "筆"], "aud": ["青少年與成人", "長輩與社區", "國小"], "diff": "易", "lang": "日文", "note": "日本賀年卡上的小羊畫法", "title": "【2027年・未年】簡単かわいい羊の年賀状の描き方｜羊シリーズ第1弾", "channel": "桂颯（Keisou）"}, {"id": "2vgJOAxscqM", "short": false, "len": "3:58", "secs": 238, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "韓文", "note": "韓國國小美術課的賀年卡，附免費圖稿", "title": "🐏정미년 연하장 만들기🐏 2027 붉은 양의 해💌 초등 미술 / 무료 도안 공유", "channel": "손말랭이"}, {"id": "EObqA0cSzEE", "short": false, "len": "1:51", "secs": 111, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "韓文", "note": "福袋造型羊年卡片", "title": "새해 복주머니 양띠 카드 만들기 무료도안 신년 연하장 설날 미술 활동 도안", "channel": "에코북 만들기"}, {"id": "2vfxNlQbSTQ", "short": false, "len": "1:01", "secs": 61, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["國小", "親子"], "diff": "易", "lang": "韓文", "note": "2027 小羊迷你月曆", "title": "[🐑초등미술 새해🐑] 🗓️ 2027년 새해 양 미니달력 만들기🗓️_무료도안,초간단,만들기", "channel": "밍귤맹귤"}, {"id": "SXF7u-rKTfs", "short": false, "len": "3:59", "secs": 239, "cat": "卡片與繪畫", "mats": ["卡紙"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "韓文", "note": "立體彈出小羊卡片，附免費圖稿", "title": "[오티토플레이] 종이로 만든 3D 양 팝업 카드 (무료 도안 제공) l 팝업카드 l DIY l PAPER SHEEP l 3D CARD l Stopmotion", "channel": "오티토 플레이 otito"}, {"id": "sPlkhDd12ik", "short": false, "len": "4:41", "secs": 281, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["國小", "親子"], "diff": "易", "lang": "越南文", "note": "越南過「山羊年」，畫新年小山羊", "title": "P256 - vẽ tranh con dê chủ đề ngày tết năm mới 2027", "channel": "VẼ ĐƠN GIẢN AKEY"}, {"id": "DeFTP48bgdw", "short": false, "len": "1:26", "secs": 86, "cat": "卡片與繪畫", "mats": ["圖畫紙", "彩色筆"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "西班牙文", "note": "", "title": "Cómo dibujar una Oveja fácil paso a paso", "channel": "Dibujos con Madame Miércoles"}, {"id": "98oMwSddyqY", "short": false, "len": "11:57", "secs": 717, "cat": "黏土", "mats": ["黏土"], "aud": ["國小", "青少年與成人"], "diff": "中", "lang": "日文", "note": "迷你黏土動物", "title": "【粘土】粘土で作るミニチュア動物⑤〈ひつじの作り方〉", "channel": "辻本京子〈粘土・折り紙・ペーパークラフト・その他〉"}, {"id": "pDeZVLHnT4M", "short": false, "len": "3:32", "secs": 212, "cat": "黏土", "mats": ["黏土"], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "西班牙文", "note": "", "title": "Cómo hacer una oveja de plastilina paso a paso fácil, explicado, arcilla polimérica.", "channel": "Dibujos En Acción"}, {"id": "h8GfmUEggNk", "short": false, "len": "3:18", "secs": 198, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小", "親子"], "diff": "易", "lang": "中文", "note": "海外華語教學頻道的羊年兒歌", "title": "🐏羊年喜洋洋｜2027 Chinese New Year Song for Kids｜2027羊年新年儿歌", "channel": "NiuNiu Mandarin"}, {"id": "cTPJxIxjl0E", "short": false, "len": "4:11", "secs": 251, "cat": "兒歌與故事", "mats": [], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "韓文", "note": "韓國幼兒園的 2027 羊年新年故事時間", "title": "[특별한날] 🌅새해 이야기   /🗓️2027 /🐑양띠 / 이야기나누기/ 어린이집/유치원/초등학교", "channel": "밍키쌤"}, {"id": "1kzixDqysBA", "short": false, "len": "4:08", "secs": 248, "cat": "兒歌與故事", "mats": [], "aud": ["國小"], "diff": "易", "lang": "英文", "note": "用英語介紹農曆新年，可用於雙語課", "title": "Chinese New Year For Kids | What is it and How is it Celebrated?", "channel": "Teacher's Pet"}, {"id": "Wh3fiGf584E", "short": false, "len": "8:01", "secs": 481, "cat": "團康與活動", "mats": [], "aud": ["國小", "青少年與成人"], "diff": "易", "lang": "英文", "note": "十個教室裡的農曆新年活動點子", "title": "10 Lunar New Year Activities for the Classroom", "channel": "Etacude English Teachers"}, {"id": "O24BAd1Ioc4", "short": false, "len": "5:07", "secs": 307, "cat": "團康與活動", "mats": ["投影設備"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "英文", "note": "跟著影片動的「四個角落」課間活動", "title": "Brain Break - Lunar New Year 4 Corners", "channel": "UJU videos"}, {"id": "STNT4jSeols", "short": false, "len": "5:06", "secs": 306, "cat": "團康與活動", "mats": ["投影設備"], "aud": ["幼兒園", "國小"], "diff": "易", "lang": "英文", "note": "跟著影片跳的新年體能活動", "title": "🧧🐇 Happy Lunar New Year TILES HOP | Kids Brain Break Workout | GoNoodle inspired", "channel": "Bobo P.E."}, {"id": "OMRAccZe-YM", "short": false, "len": "6:31", "secs": 391, "cat": "團康與活動", "mats": ["投影設備"], "aud": ["國小"], "diff": "易", "lang": "英文", "note": "新年「猜猜我是誰」", "title": "Chinese New Year What Am I? Guessing Game | Chinese New Year Brain Break | Twinkl USA", "channel": "Twinkl Teaching Resources - United States"}, {"id": "ya7hvQLE_ho", "short": false, "len": "5:22", "secs": 322, "cat": "團康與活動", "mats": ["投影設備"], "aud": ["國小"], "diff": "易", "lang": "英文", "note": "", "title": "Can You Guess the 10 Pictures? | Lunar New Year Game for Kids | Chinese New Year", "channel": "Isla Hearts Teaching"}, {"id": "Fq46eGMB_xA", "short": false, "len": "4:50", "secs": 290, "cat": "團康與活動", "mats": ["紙", "顏料"], "aud": ["幼兒園", "親子"], "diff": "易", "lang": "英文", "note": "三個親子農曆新年活動", "title": "PLAY | 3 Lunar New Year Activities!", "channel": "WhatsUpMoms"}, {"id": "LsiRjkHTxUE", "short": false, "len": "0:52", "secs": 52, "cat": "團康與活動", "mats": ["著色紙", "彩色筆"], "aud": ["長輩與社區"], "diff": "易", "lang": "韓文", "note": "韓國長者認知活動：寫下羊年新願望並著色", "title": "2027년 양의 해, 새해 소망 적기｜새해 색칠공부·어르신 인지활동", "channel": "만자의 인지활동 / 다른 그림 찾기"}];
+
+// 各類別通用的教案框架：帶領者可依場地與人數調整
+const PLANS = {
+  "摺紙": {time:"20–40 分鐘", prep:"每人 15 cm 色紙 2–3 張（多備一成）、彩色筆畫表情；長輩場可改用 20 cm 大張色紙。",
+    flow:"① 用生肖故事或兒歌引起動機 → ② 投影影片，每個步驟暫停、巡視後再繼續 → ③ 畫上表情、寫祝福語 → ④ 作品排成「羊群」合照。",
+    ext:"把作品貼在春聯紙或卡片上，就變成新年賀卡或門飾。"},
+  "春聯與剪紙": {time:"30–50 分鐘", prep:"紅色色紙或春聯紙、安全剪刀、鉛筆、口紅膠；幼兒場先印好輪廓線。",
+    flow:"① 認識「三羊開泰」「喜氣洋洋」等吉祥話 → ② 示範對摺與下刀方向 → ③ 自行剪貼、書寫 → ④ 布置教室或據點的門窗。",
+    ext:"結合書法、國語文吉祥話造句，或辦一場作品義賣、送春聯給鄰里。"},
+  "紅包袋": {time:"30–40 分鐘", prep:"紅色或金色色紙、口紅膠、貼紙；可準備巧克力金幣當「壓歲錢」。",
+    flow:"① 聊聊紅包的意義與拜年禮儀 → ② 跟著影片分段摺製 → ③ 裝飾並寫下給家人的祝福 → ④ 練習說吉祥話、互送紅包。",
+    ext:"親子或祖孫共作；社區可延伸成「寫一句祝福給長輩」活動。"},
+  "燈籠": {time:"40–60 分鐘", prep:"紅包袋或材料包、釘書機、雙面膠、提繩；建議兩人一組互相幫忙固定。",
+    flow:"① 介紹元宵提燈習俗 → ② 分段示範組裝 → ③ 裝上提繩與流蘇 → ④ 提燈遊行或拍照。",
+    ext:"搭配猜燈謎活動；燈具請用 LED 小燈，不要用蠟燭。"},
+  "黏土": {time:"30–45 分鐘", prep:"白色與少量黑、紅、黃輕黏土、黏土工具或牙籤、墊板、濕紙巾。",
+    flow:"① 觀察綿羊的外型（捲毛、臉、腳）→ ② 示範搓圓、搓長、組合 → ③ 自由創作表情與配件 → ④ 陰乾後帶回或做成磁鐵、吊飾。",
+    ext:"搭配繪本共讀；加上磁鐵或掛繩成為實用小物。"},
+  "毛線棉花與布作": {time:"40–90 分鐘", prep:"毛線、棉花或不織布、剪刀、白膠或保麗龍膠；戳針與針線類僅限成人或高年級並全程看顧。",
+    flow:"① 摸一摸不同材質，聊聊羊毛的用途 → ② 示範主要技法（繞線、黏貼或縫合）→ ③ 分組實作，完成快的同學當小老師 → ④ 作品展示。",
+    ext:"長輩場可結合手部精細動作訓練；作品可當吊飾或義賣品。"},
+  "紙藝與回收材料": {time:"20–40 分鐘", prep:"紙盤、衛生紙捲筒、蛋盒、棉球等回收材料，活動前一週請學員蒐集；白膠、剪刀、彩色筆。",
+    flow:"① 討論回收材料還能變成什麼 → ② 看影片後先說出步驟再動手 → ③ 創作並命名自己的小羊 → ④ 用作品演一段小故事。",
+    ext:"結合環境教育；面具、頭冠類可接著進行角色扮演或律動。"},
+  "卡片與繪畫": {time:"20–40 分鐘", prep:"卡紙或圖畫紙、彩色筆、蠟筆；立體卡片另備剪刀與口紅膠。",
+    flow:"① 決定卡片要送給誰 → ② 跟著影片畫出或做出小羊 → ③ 寫上祝福語與署名 → ④ 互相欣賞，帶回家送出。",
+    ext:"可寄給社區獨居長輩，或與他校、他班交換賀卡。"},
+  "兒歌與故事": {time:"10–20 分鐘", prep:"投影與音響設備；可準備十二生肖圖卡或頭套。",
+    flow:"① 先問「今年是什麼年？」→ ② 播放影片 → ③ 提問回顧或一起唱跳 → ④ 接續手作活動。",
+    ext:"適合當任何手作課的開場；也能排成新年同樂會的表演節目。"},
+  "團康與活動": {time:"15–40 分鐘", prep:"依遊戲準備道具；先確認場地動線與長輩的座位安全。",
+    flow:"① 暖身與分組 → ② 說明規則並示範一次 → ③ 進行遊戲，適時調整難度 → ④ 頒發小獎品、互道吉祥話。",
+    ext:"把題目或道具換成羊年元素（羊咩咩叫聲、羊字吉祥話接龍）就能沿用。"}
+};
+const CAT_ORDER = Object.keys(PLANS);
+const AUD_ORDER = ["幼兒園","國小","親子","青少年與成人","長輩與社區"];
+const LEN_OPTS = [["s","Shorts"],["5","5 分鐘內"],["15","5–15 分鐘"],["99","15 分鐘以上"]];
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const state = { q:"", cat:"", aud:new Set(), diff:new Set(), len:new Set(), lang:new Set(), sort:"", favOnly:false };
+let favs; try { favs = new Set(JSON.parse(localStorage.getItem("sheep2027-favs") || "[]")); } catch { favs = new Set(); }
+const saveFavs = () => { try { localStorage.setItem("sheep2027-favs", JSON.stringify([...favs])); } catch {} };
+const urlOf = v => v.short ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
+const lenKey = v => v.short ? "s" : v.secs <= 300 ? "5" : v.secs <= 900 ? "15" : "99";
+VIDEOS.forEach(v => v.hay = [v.title, v.channel, v.cat, v.diff, v.lang, v.note, ...v.mats, ...v.aud, v.short ? "shorts 短影音" : ""].join(" ").toLowerCase());
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
+
+function chip(label, pressed, onClick, count){
+  const b = el("button", "chip", label); b.type = "button"; b.setAttribute("aria-pressed", pressed);
+  if (count != null) b.append(el("small", "", count));
+  b.addEventListener("click", onClick); return b;
+}
+function buildFilters(){
+  const cats = $("#cats"); cats.replaceChildren();
+  cats.append(chip("全部", state.cat === "", () => { state.cat = ""; refresh(); }, VIDEOS.length));
+  CAT_ORDER.forEach(c => { const n = VIDEOS.filter(v => v.cat === c).length;
+    if (n) cats.append(chip(c, state.cat === c, () => { state.cat = state.cat === c ? "" : c; refresh(); }, n)); });
+  const multi = (id, key, opts) => { const g = $(id); [...g.querySelectorAll(".chip")].forEach(x => x.remove());
+    opts.forEach(o => { const [val, label] = Array.isArray(o) ? o : [o, o];
+      g.append(chip(label, state[key].has(val), () => { state[key].has(val) ? state[key].delete(val) : state[key].add(val); refresh(); })); }); };
+  multi("#f-aud", "aud", AUD_ORDER);
+  multi("#f-diff", "diff", ["易","中","難"]);
+  multi("#f-len", "len", LEN_OPTS);
+  multi("#f-lang", "lang", [...new Set(VIDEOS.map(v => v.lang))]);
+}
+function filtered(){
+  const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let r = VIDEOS.filter(v =>
+    (!state.favOnly || favs.has(v.id)) &&
+    (!state.cat || v.cat === state.cat) &&
+    (!state.aud.size || v.aud.some(a => state.aud.has(a))) &&
+    (!state.diff.size || state.diff.has(v.diff)) &&
+    (!state.len.size || state.len.has(lenKey(v))) &&
+    (!state.lang.size || state.lang.has(v.lang)) &&
+    terms.every(t => v.hay.includes(t)));
+  if (state.sort) r = [...r].sort((a, b) => state.sort === "asc" ? a.secs - b.secs : b.secs - a.secs);
+  return r;
+}
+function favBtn(v){
+  const b = el("button", "fav", favs.has(v.id) ? "★" : "☆"); b.type = "button";
+  b.setAttribute("aria-pressed", favs.has(v.id)); b.setAttribute("aria-label", (favs.has(v.id) ? "移出" : "加入") + "我的教案清單");
+  b.addEventListener("click", () => { toggleFav(v); }); return b;
+}
+function toggleFav(v){ favs.has(v.id) ? favs.delete(v.id) : favs.add(v.id); saveFavs(); toast(favs.has(v.id) ? "已加入我的教案清單" : "已移出清單"); refresh(); }
+
+function card(v){
+  const c = el("article", "card");
+  const t = el("button", "thumb"); t.type = "button"; t.setAttribute("aria-label", "播放：" + v.title);
+  const img = el("img"); img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg";
+  const play = el("span", "play"); play.append(el("i"));
+  t.append(img, el("span", "len" + (v.short ? " s" : ""), v.len), play);
+  t.addEventListener("click", () => openDlg(v));
+  const body = el("div", "body");
+  const cl = el("div", "catline", v.cat); cl.append(el("span", "diff", "難度 " + v.diff));
+  const h = el("h3"); const hb = el("button", "", v.title); hb.type = "button"; hb.addEventListener("click", () => openDlg(v)); h.append(hb);
+  const tags = el("div", "tags");
+  v.aud.forEach(a => tags.append(el("span", "tag a", a)));
+  v.mats.slice(0, 3).forEach(m => tags.append(el("span", "tag", m)));
+  body.append(cl, h, el("div", "ch", v.channel), el("div", "url", urlOf(v)), tags);
+  c.append(favBtn(v), t, body); return c;
+}
+function refresh(){
+  buildFilters();
+  const r = filtered(), g = $("#grid");
+  g.replaceChildren(...r.map(card));
+  if (!r.length){
+    const e = el("div", "empty"); e.append(el("b", "", "🐑"),
+      state.favOnly && !favs.size ? "清單還是空的。按影片右上角的 ☆ 就能把它加入你的教案清單。" : "找不到符合條件的影片，試試其他關鍵字，或放寬篩選條件。");
+    g.append(e);
+  }
+  $("#count").textContent = (state.favOnly ? "我的教案清單：" : "") + r.length + " 支影片";
+  $("#favN").textContent = favs.size;
+  $("#favToggle").setAttribute("aria-pressed", state.favOnly);
+  const any = state.q || state.cat || state.aud.size || state.diff.size || state.len.size || state.lang.size;
+  $("#clear").hidden = !any;
+  $("#copyList").hidden = $("#printList").hidden = !(state.favOnly && favs.size);
+}
+
+let current = null;
+function openDlg(v){
+  current = v;
+  $("#dl-title").textContent = v.title;
+  const p = $("#player"); p.className = "player" + (v.short ? " s" : "");
+  const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0";
+  f.title = v.title; f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  p.replaceChildren(f);
+  const m = $("#dl-meta"); m.replaceChildren(el("span", "tag a", v.cat), el("span", "tag", "難度 " + v.diff), el("span", "tag", v.short ? "Shorts" : v.len), el("span", "tag", v.lang), el("span", "tag", "頻道：" + v.channel));
+  v.aud.forEach(a => m.append(el("span", "tag a", a)));
+  const n = $("#dl-note"); n.replaceChildren();
+  if (v.mats.length) n.append(el("div", "", "材料：" + v.mats.join("、")));
+  if (v.note) n.append(el("div", "note", v.note));
+  const pl = PLANS[v.cat], box = $("#dl-plan"); box.replaceChildren(el("h3", "", "教案參考框架｜" + v.cat));
+  const dl = el("dl"); [["建議時間", pl.time], ["事前準備", pl.prep], ["活動流程", pl.flow], ["延伸應用", pl.ext]].forEach(([k, val]) => dl.append(el("dt", "", k), el("dd", "", val)));
+  box.append(dl);
+  $("#dl-yt").href = urlOf(v);
+  syncDlgFav();
+  $("#dlg").showModal();
+}
+function syncDlgFav(){ if (current) $("#dl-fav").textContent = favs.has(current.id) ? "★ 已在我的教案清單" : "☆ 加入我的教案清單"; }
+function closeDlg(){ $("#player").replaceChildren(); current = null; }
+$("#dlg").addEventListener("close", closeDlg);
+$("#dl-x").addEventListener("click", () => $("#dlg").close());
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dl-fav").addEventListener("click", () => { toggleFav(current); syncDlgFav(); });
+async function copy(text, okMsg){
+  try { await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch { const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(okMsg); }
+}
+$("#dl-copy").addEventListener("click", () => copy(urlOf(current), "已複製影片連結"));
+$("#copyList").addEventListener("click", () => {
+  const lines = VIDEOS.filter(v => favs.has(v.id)).map((v, i) => `${i + 1}. 【${v.cat}】${v.title}\n   ${urlOf(v)}`);
+  copy("2027 羊年手作與活動教案清單\n\n" + lines.join("\n"), "已複製清單，可貼到 LINE 或文件");
+});
+$("#printList").addEventListener("click", () => window.print());
+$("#q").addEventListener("input", e => { state.q = e.target.value; refresh(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; refresh(); });
+$("#favToggle").addEventListener("click", () => { state.favOnly = !state.favOnly; refresh(); });
+$("#clear").addEventListener("click", () => { state.q = ""; $("#q").value = ""; state.cat = ""; ["aud","diff","len","lang"].forEach(k => state[k].clear()); refresh(); });
+
+const days = Math.ceil((new Date(2027, 1, 6) - new Date()) / 864e5);
+if (days > 0) { $("#cd-n").textContent = days; $("#countdown").hidden = false; }
+refresh();
+</script>
+</body>
+</html>

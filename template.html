@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 羊年手作與活動教案影片庫</title>
+<meta name="description" content="羊年新年手工藝與活動的 YouTube 影片資料庫，可依類別、對象、難度、長度搜尋，供社區與學校備課參考。">
+<style>
+:root{
+  --ink:#3b2218; --green:#c8201a; --lime:#f7c9c4; --yellow:#f2d27a; --orange:#c8201a;
+  --red:#c8201a; --red-soft:#c8201a; --cream:#fdebd0; --sky:#fbdcd8; --sky-deep:#8f1410; --leaf:#fdeeea;
+  --paper:#fffaf0; --card:#ffffff; --muted:#8a6f5c; --line:#4a2c1a; --soft:#f3ead9;
+  --radius:20px; --bw:2.5px; --pop:0 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.6;
+  font-family:"Hiragino Maru Gothic ProN","jf-openhuninn-2.0","Yuanti TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  background-image:radial-gradient(#fbdcd8 2.5px,transparent 3px),radial-gradient(#f6e7bd 2.5px,transparent 3px);
+  background-size:56px 56px;background-position:0 0,28px 28px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+
+header.hero{padding:26px 20px 10px;text-align:center}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px 26px;align-items:center}
+.hny{grid-column:1/-1;margin:0;font-size:clamp(34px,5.2vw,56px);font-weight:900;letter-spacing:.08em;font-style:italic;font-family:"Avenir Next","Futura","Arial Rounded MT Bold",sans-serif;
+  color:var(--red)}
+.yr{font-size:clamp(54px,11vw,128px);font-weight:800;line-height:1;letter-spacing:.02em;color:var(--paper);font-family:"Avenir Next","Futura","Arial Rounded MT Bold",sans-serif;
+  -webkit-text-stroke:3px var(--red);paint-order:stroke fill;text-shadow:0 0 0 #fff}
+.yr.l{text-align:right}.yr.r{text-align:left;-webkit-text-stroke-color:var(--red-soft)}
+.mascot{width:clamp(150px,22vw,230px);height:auto;display:block}
+.hero h1{grid-column:1/-1;margin:4px 0 0;font-size:clamp(24px,4vw,38px);letter-spacing:.06em;font-weight:800;color:var(--red)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{grid-column:1/-1;margin:0 auto;max-width:40em;color:var(--red);font-size:15.5px}
+.countdown{grid-column:1/-1;justify-self:center;margin-top:8px;background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:6px 20px;box-shadow:var(--pop);display:flex;gap:8px;align-items:baseline;font-weight:700}
+.countdown[hidden]{display:none}
+.countdown b{font-size:28px;line-height:1.1;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.countdown span{font-size:14px}
+
+main{max-width:1180px;margin:22px auto 0;padding:0 16px 60px}
+.panel{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--pop);padding:16px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:12px 14px 12px 42px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;font-size:16px}
+.search input:focus{outline:none;box-shadow:0 0 0 4px var(--sky)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--green)}
+select{padding:10px 14px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;font-weight:700}
+.btn{padding:10px 18px;border-radius:999px;border:var(--bw) solid var(--ink);background:#fff;font-weight:800;white-space:nowrap;
+  box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;display:inline-block}
+.btn:hover{background:var(--leaf)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.primary:hover{background:#8f1410}
+.btn[aria-pressed="true"]{background:var(--yellow)}
+
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:16px 2px 6px}
+.chip{flex:none;padding:6px 14px;border-radius:999px;border:var(--bw) solid var(--ink);background:#fff;font-size:14.5px;font-weight:800}
+.chip small{font-weight:700;color:var(--muted);margin-left:5px}
+.chip:hover{background:var(--leaf)}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff}
+.chip[aria-pressed="true"] small{color:#ffd9d2}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;margin-top:8px;padding-top:12px;border-top:2.5px dotted #d9c7b3}
+.fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fgroup .lab{font-size:13px;color:var(--green);font-weight:800;margin-right:2px;min-width:2.4em}
+.fgroup .chip{padding:3px 11px;font-size:13.5px;border-width:2px}
+.fgroup .chip[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 4px 14px;flex-wrap:wrap}
+.status h2{margin:0;font-size:19px;font-weight:800}
+.status h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--orange);border:2px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.status .clear{background:none;border:none;color:var(--orange);font-weight:800;text-decoration:underline;padding:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 18px}
+.card{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--pop);
+  display:flex;flex-direction:column;position:relative;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--sky);border:none;border-bottom:var(--bw) solid var(--ink);padding:0;display:block;width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .len{position:absolute;right:8px;bottom:8px;background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:12.5px;padding:0 8px;border-radius:999px;font-weight:800}
+.thumb .len.s{background:var(--red);color:#fff}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(255,255,255,.35);transition:opacity .15s}
+.thumb:hover .play,.thumb:focus-visible .play{opacity:1}
+.play i{width:56px;height:56px;border-radius:50%;background:var(--yellow);border:var(--bw) solid var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.play i::after{content:"";border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.catline{font-size:12.5px;font-weight:800;color:var(--green);display:flex;gap:8px;align-items:center}
+.diff{color:var(--muted);font-weight:700}
+.card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{color:var(--orange)}
+.card h3 button:focus-visible{outline:3px solid var(--sky-deep)}
+.ch{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tag{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--cream);color:var(--ink)}
+.tag.a{background:var(--sky)}
+.fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:var(--bw) solid var(--ink);background:#fff;
+  font-size:18px;line-height:1;display:grid;place-items:center;color:var(--ink);z-index:1}
+.fav[aria-pressed="true"]{background:var(--yellow)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);background:#fff;border:var(--bw) dashed var(--ink);border-radius:var(--radius);font-weight:700}
+.empty b{display:block;font-size:44px;margin-bottom:6px}
+
+dialog{border:var(--bw) solid var(--ink);border-radius:24px;padding:0;max-width:min(920px,94vw);width:100%;max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(74,44,26,.55)}
+.dl-head{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 12px}
+.dl-head h2{margin:0;font-size:18px;line-height:1.45;flex:1;font-weight:800}
+.x{border:var(--bw) solid var(--ink);background:var(--yellow);border-radius:50%;width:38px;height:38px;font-size:20px;font-weight:800;flex:none;line-height:1}
+.player{background:#000;aspect-ratio:16/9;width:100%;max-height:54vh;margin:0 auto}
+.player.s{aspect-ratio:9/16;max-height:62vh;width:auto;margin:0 auto;display:block}
+.player-wrap{background:#000;text-align:center;border-block:var(--bw) solid var(--ink)}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.dl-body{padding:14px 18px 20px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.note{background:#fff6d6;border:2px solid var(--ink);padding:9px 14px;border-radius:14px;margin:10px 0;font-size:15px;font-weight:700}
+.plan{border:var(--bw) solid var(--ink);border-radius:18px;padding:14px 16px;margin-top:12px;background:var(--leaf)}
+.plan h3{margin:0 0 8px;font-size:16px;color:var(--green);font-weight:800}
+.plan dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;font-size:14.5px}
+.plan dt{font-weight:800}
+.plan dd{margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions a{text-decoration:none;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:13.5px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--green);color:#fff;border:var(--bw) solid var(--ink);padding:9px 20px;border-radius:999px;font-size:14.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:600px){
+  .hero-in{gap:6px 8px}.yr{-webkit-text-stroke-width:2px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px 10px}
+  .card h3{font-size:14px}.body{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media print{
+  body{background:#fff}
+  header.hero,.panel,.fav,.thumb,dialog,.status .clear,.toast{display:none!important}
+  main{margin:0}.grid{display:block}
+  .card{box-shadow:none;break-inside:avoid;margin-bottom:8px}
+  .card .url{display:block!important;font-size:12px;color:#333}
+}
+.card .url{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <p class="hny">Happy new year</p>
+    <div class="yr l" aria-hidden="true">20</div>
+    <svg class="mascot" viewBox="0 40 200 150" role="img" aria-label="小綿羊">
+      <defs>
+        <g id="wool">
+          <circle cx="100" cy="112" r="50"/><circle cx="58" cy="92" r="20"/><circle cx="142" cy="92" r="20"/>
+          <circle cx="50" cy="122" r="21"/><circle cx="150" cy="122" r="21"/><circle cx="66" cy="150" r="20"/>
+          <circle cx="134" cy="150" r="20"/><circle cx="100" cy="158" r="20"/><circle cx="76" cy="64" r="18"/>
+          <circle cx="124" cy="64" r="18"/><circle cx="100" cy="56" r="18"/>
+        </g>
+      </defs>
+      <g stroke="#3b2218" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="76" y="166" width="13" height="20" rx="6" fill="#fde6bf"/><rect x="111" y="166" width="13" height="20" rx="6" fill="#fde6bf"/>
+        <ellipse cx="46" cy="84" rx="15" ry="9" fill="#f7c9c4" transform="rotate(-20 46 84)"/><ellipse cx="154" cy="84" rx="15" ry="9" fill="#f7c9c4" transform="rotate(20 154 84)"/>
+        <use href="#wool" fill="#fff" stroke-width="7"/><use href="#wool" fill="#fff" stroke="none"/>
+        <circle cx="56" cy="66" r="17" fill="#f2c94c"/><path d="M56 66a7 7 0 1 0 7 7" fill="none" stroke-width="3"/>
+        <circle cx="144" cy="66" r="17" fill="#f2c94c"/><path d="M144 66a7 7 0 1 1-7 7" fill="none" stroke-width="3"/>
+        <ellipse cx="100" cy="92" rx="34" ry="27" fill="#fde6bf"/>
+        <path d="M93 98q3.5 5 7 0q3.5 5 7 0" fill="none" stroke-width="3"/>
+        <g fill="none" stroke="#e9a9a3" stroke-width="2.5"><path d="M70 128q4 4 8 0"/><path d="M118 136q4 4 8 0"/><path d="M92 146q4 4 8 0"/></g>
+      </g>
+      <circle cx="86" cy="88" r="4" fill="#3b2218"/><circle cx="114" cy="88" r="4" fill="#3b2218"/>
+    <circle cx="76" cy="97" r="5" fill="#f4a7a0" opacity=".8"/><circle cx="124" cy="97" r="5" fill="#f4a7a0" opacity=".8"/>
+    </svg>
+    <div class="yr r" aria-hidden="true">27</div>
+    <h1><em>羊年</em>手作與活動教案影片庫</h1>
+    <p>蒐集 YouTube 與 Shorts 上的羊年手工藝、新年活動影片。依類別、對象、難度與長度找到適合的點子，帶進社區據點或學校教室。</p>
+    <div class="countdown" id="countdown" hidden><span>距離丁未羊年春節還有</span><b id="cd-n"></b><span>天（2027/2/6）</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-label="搜尋與篩選">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜尋：摺紙、紅包袋、黏土、毛線、棉球、三羊開泰…" aria-label="搜尋影片" autocomplete="off">
+      </label>
+      <select id="sort" aria-label="排序">
+        <option value="">排序：推薦順序</option>
+        <option value="asc">影片長度：短 → 長</option>
+        <option value="desc">影片長度：長 → 短</option>
+      </select>
+      <button class="btn" id="favToggle" aria-pressed="false">★ 我的教案清單 <span id="favN">0</span></button>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="類別"></div>
+    <div class="filters">
+      <div class="fgroup" id="f-aud" role="group" aria-label="對象"><span class="lab">對象</span></div>
+      <div class="fgroup" id="f-diff" role="group" aria-label="難度"><span class="lab">難度</span></div>
+      <div class="fgroup" id="f-len" role="group" aria-label="長度"><span class="lab">長度</span></div>
+      <div class="fgroup" id="f-lang" role="group" aria-label="語言"><span class="lab">語言</span></div>
+    </div>
+  </section>
+
+  <div class="status">
+    <h2 id="count" aria-live="polite"></h2>
+    <div>
+      <button class="btn" id="copyList" hidden>複製清單文字</button>
+      <button class="btn" id="printList" hidden>列印清單</button>
+      <button class="clear" id="clear" hidden>清除所有篩選</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <p>影片著作權均屬各 YouTube 頻道原作者，本頁僅整理連結與嵌入播放，未下載或重製影片內容。</p>
+  <p>「對象、難度、材料」標籤是依影片標題與說明初步整理，並非逐支試做後的評定；正式上課前請先完整看過影片並自行試做一次。標示「材料包」者為廠商商品示範，本頁沒有任何合作或推薦關係。</p>
+  <p>資料整理日期：2026/12/29。</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dl-title">
+  <div class="dl-head"><h2 id="dl-title"></h2><button class="x" id="dl-x" aria-label="關閉">×</button></div>
+  <div class="player-wrap"><div class="player" id="player"></div></div>
+  <div class="dl-body">
+    <div class="meta" id="dl-meta"></div>
+    <div id="dl-note"></div>
+    <div class="plan" id="dl-plan"></div>
+    <div class="actions">
+      <button class="btn primary" id="dl-fav"></button>
+      <a class="btn" id="dl-yt" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+      <button class="btn" id="dl-copy">複製連結</button>
+    </div>
+    <p class="hint">影片若顯示無法播放，請按「在 YouTube 開啟」。</p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const VIDEOS = /*__DATA__*/[];
+
+// 各類別通用的教案框架：帶領者可依場地與人數調整
+const PLANS = {
+  "摺紙": {time:"20–40 分鐘", prep:"每人 15 cm 色紙 2–3 張（多備一成）、彩色筆畫表情；長輩場可改用 20 cm 大張色紙。",
+    flow:"① 用生肖故事或兒歌引起動機 → ② 投影影片，每個步驟暫停、巡視後再繼續 → ③ 畫上表情、寫祝福語 → ④ 作品排成「羊群」合照。",
+    ext:"把作品貼在春聯紙或卡片上，就變成新年賀卡或門飾。"},
+  "春聯與剪紙": {time:"30–50 分鐘", prep:"紅色色紙或春聯紙、安全剪刀、鉛筆、口紅膠；幼兒場先印好輪廓線。",
+    flow:"① 認識「三羊開泰」「喜氣洋洋」等吉祥話 → ② 示範對摺與下刀方向 → ③ 自行剪貼、書寫 → ④ 布置教室或據點的門窗。",
+    ext:"結合書法、國語文吉祥話造句，或辦一場作品義賣、送春聯給鄰里。"},
+  "紅包袋": {time:"30–40 分鐘", prep:"紅色或金色色紙、口紅膠、貼紙；可準備巧克力金幣當「壓歲錢」。",
+    flow:"① 聊聊紅包的意義與拜年禮儀 → ② 跟著影片分段摺製 → ③ 裝飾並寫下給家人的祝福 → ④ 練習說吉祥話、互送紅包。",
+    ext:"親子或祖孫共作；社區可延伸成「寫一句祝福給長輩」活動。"},
+  "燈籠": {time:"40–60 分鐘", prep:"紅包袋或材料包、釘書機、雙面膠、提繩；建議兩人一組互相幫忙固定。",
+    flow:"① 介紹元宵提燈習俗 → ② 分段示範組裝 → ③ 裝上提繩與流蘇 → ④ 提燈遊行或拍照。",
+    ext:"搭配猜燈謎活動；燈具請用 LED 小燈，不要用蠟燭。"},
+  "黏土": {time:"30–45 分鐘", prep:"白色與少量黑、紅、黃輕黏土、黏土工具或牙籤、墊板、濕紙巾。",
+    flow:"① 觀察綿羊的外型（捲毛、臉、腳）→ ② 示範搓圓、搓長、組合 → ③ 自由創作表情與配件 → ④ 陰乾後帶回或做成磁鐵、吊飾。",
+    ext:"搭配繪本共讀；加上磁鐵或掛繩成為實用小物。"},
+  "毛線棉花與布作": {time:"40–90 分鐘", prep:"毛線、棉花或不織布、剪刀、白膠或保麗龍膠；戳針與針線類僅限成人或高年級並全程看顧。",
+    flow:"① 摸一摸不同材質，聊聊羊毛的用途 → ② 示範主要技法（繞線、黏貼或縫合）→ ③ 分組實作，完成快的同學當小老師 → ④ 作品展示。",
+    ext:"長輩場可結合手部精細動作訓練；作品可當吊飾或義賣品。"},
+  "紙藝與回收材料": {time:"20–40 分鐘", prep:"紙盤、衛生紙捲筒、蛋盒、棉球等回收材料，活動前一週請學員蒐集；白膠、剪刀、彩色筆。",
+    flow:"① 討論回收材料還能變成什麼 → ② 看影片後先說出步驟再動手 → ③ 創作並命名自己的小羊 → ④ 用作品演一段小故事。",
+    ext:"結合環境教育；面具、頭冠類可接著進行角色扮演或律動。"},
+  "卡片與繪畫": {time:"20–40 分鐘", prep:"卡紙或圖畫紙、彩色筆、蠟筆；立體卡片另備剪刀與口紅膠。",
+    flow:"① 決定卡片要送給誰 → ② 跟著影片畫出或做出小羊 → ③ 寫上祝福語與署名 → ④ 互相欣賞，帶回家送出。",
+    ext:"可寄給社區獨居長輩，或與他校、他班交換賀卡。"},
+  "兒歌與故事": {time:"10–20 分鐘", prep:"投影與音響設備；可準備十二生肖圖卡或頭套。",
+    flow:"① 先問「今年是什麼年？」→ ② 播放影片 → ③ 提問回顧或一起唱跳 → ④ 接續手作活動。",
+    ext:"適合當任何手作課的開場；也能排成新年同樂會的表演節目。"},
+  "團康與活動": {time:"15–40 分鐘", prep:"依遊戲準備道具；先確認場地動線與長輩的座位安全。",
+    flow:"① 暖身與分組 → ② 說明規則並示範一次 → ③ 進行遊戲，適時調整難度 → ④ 頒發小獎品、互道吉祥話。",
+    ext:"把題目或道具換成羊年元素（羊咩咩叫聲、羊字吉祥話接龍）就能沿用。"}
+};
+const CAT_ORDER = Object.keys(PLANS);
+const AUD_ORDER = ["幼兒園","國小","親子","青少年與成人","長輩與社區"];
+const LEN_OPTS = [["s","Shorts"],["5","5 分鐘內"],["15","5–15 分鐘"],["99","15 分鐘以上"]];
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const state = { q:"", cat:"", aud:new Set(), diff:new Set(), len:new Set(), lang:new Set(), sort:"", favOnly:false };
+let favs; try { favs = new Set(JSON.parse(localStorage.getItem("sheep2027-favs") || "[]")); } catch { favs = new Set(); }
+const saveFavs = () => { try { localStorage.setItem("sheep2027-favs", JSON.stringify([...favs])); } catch {} };
+const urlOf = v => v.short ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
+const lenKey = v => v.short ? "s" : v.secs <= 300 ? "5" : v.secs <= 900 ? "15" : "99";
+VIDEOS.forEach(v => v.hay = [v.title, v.channel, v.cat, v.diff, v.lang, v.note, ...v.mats, ...v.aud, v.short ? "shorts 短影音" : ""].join(" ").toLowerCase());
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
+
+function chip(label, pressed, onClick, count){
+  const b = el("button", "chip", label); b.type = "button"; b.setAttribute("aria-pressed", pressed);
+  if (count != null) b.append(el("small", "", count));
+  b.addEventListener("click", onClick); return b;
+}
+function buildFilters(){
+  const cats = $("#cats"); cats.replaceChildren();
+  cats.append(chip("全部", state.cat === "", () => { state.cat = ""; refresh(); }, VIDEOS.length));
+  CAT_ORDER.forEach(c => { const n = VIDEOS.filter(v => v.cat === c).length;
+    if (n) cats.append(chip(c, state.cat === c, () => { state.cat = state.cat === c ? "" : c; refresh(); }, n)); });
+  const multi = (id, key, opts) => { const g = $(id); [...g.querySelectorAll(".chip")].forEach(x => x.remove());
+    opts.forEach(o => { const [val, label] = Array.isArray(o) ? o : [o, o];
+      g.append(chip(label, state[key].has(val), () => { state[key].has(val) ? state[key].delete(val) : state[key].add(val); refresh(); })); }); };
+  multi("#f-aud", "aud", AUD_ORDER);
+  multi("#f-diff", "diff", ["易","中","難"]);
+  multi("#f-len", "len", LEN_OPTS);
+  multi("#f-lang", "lang", [...new Set(VIDEOS.map(v => v.lang))]);
+}
+function filtered(){
+  const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let r = VIDEOS.filter(v =>
+    (!state.favOnly || favs.has(v.id)) &&
+    (!state.cat || v.cat === state.cat) &&
+    (!state.aud.size || v.aud.some(a => state.aud.has(a))) &&
+    (!state.diff.size || state.diff.has(v.diff)) &&
+    (!state.len.size || state.len.has(lenKey(v))) &&
+    (!state.lang.size || state.lang.has(v.lang)) &&
+    terms.every(t => v.hay.includes(t)));
+  if (state.sort) r = [...r].sort((a, b) => state.sort === "asc" ? a.secs - b.secs : b.secs - a.secs);
+  return r;
+}
+function favBtn(v){
+  const b = el("button", "fav", favs.has(v.id) ? "★" : "☆"); b.type = "button";
+  b.setAttribute("aria-pressed", favs.has(v.id)); b.setAttribute("aria-label", (favs.has(v.id) ? "移出" : "加入") + "我的教案清單");
+  b.addEventListener("click", () => { toggleFav(v); }); return b;
+}
+function toggleFav(v){ favs.has(v.id) ? favs.delete(v.id) : favs.add(v.id); saveFavs(); toast(favs.has(v.id) ? "已加入我的教案清單" : "已移出清單"); refresh(); }
+
+function card(v){
+  const c = el("article", "card");
+  const t = el("button", "thumb"); t.type = "button"; t.setAttribute("aria-label", "播放：" + v.title);
+  const img = el("img"); img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg";
+  const play = el("span", "play"); play.append(el("i"));
+  t.append(img, el("span", "len" + (v.short ? " s" : ""), v.len), play);
+  t.addEventListener("click", () => openDlg(v));
+  const body = el("div", "body");
+  const cl = el("div", "catline", v.cat); cl.append(el("span", "diff", "難度 " + v.diff));
+  const h = el("h3"); const hb = el("button", "", v.title); hb.type = "button"; hb.addEventListener("click", () => openDlg(v)); h.append(hb);
+  const tags = el("div", "tags");
+  v.aud.forEach(a => tags.append(el("span", "tag a", a)));
+  v.mats.slice(0, 3).forEach(m => tags.append(el("span", "tag", m)));
+  body.append(cl, h, el("div", "ch", v.channel), el("div", "url", urlOf(v)), tags);
+  c.append(favBtn(v), t, body); return c;
+}
+function refresh(){
+  buildFilters();
+  const r = filtered(), g = $("#grid");
+  g.replaceChildren(...r.map(card));
+  if (!r.length){
+    const e = el("div", "empty"); e.append(el("b", "", "🐑"),
+      state.favOnly && !favs.size ? "清單還是空的。按影片右上角的 ☆ 就能把它加入你的教案清單。" : "找不到符合條件的影片，試試其他關鍵字，或放寬篩選條件。");
+    g.append(e);
+  }
+  $("#count").textContent = (state.favOnly ? "我的教案清單：" : "") + r.length + " 支影片";
+  $("#favN").textContent = favs.size;
+  $("#favToggle").setAttribute("aria-pressed", state.favOnly);
+  const any = state.q || state.cat || state.aud.size || state.diff.size || state.len.size || state.lang.size;
+  $("#clear").hidden = !any;
+  $("#copyList").hidden = $("#printList").hidden = !(state.favOnly && favs.size);
+}
+
+let current = null;
+function openDlg(v){
+  current = v;
+  $("#dl-title").textContent = v.title;
+  const p = $("#player"); p.className = "player" + (v.short ? " s" : "");
+  const f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0";
+  f.title = v.title; f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  p.replaceChildren(f);
+  const m = $("#dl-meta"); m.replaceChildren(el("span", "tag a", v.cat), el("span", "tag", "難度 " + v.diff), el("span", "tag", v.short ? "Shorts" : v.len), el("span", "tag", v.lang), el("span", "tag", "頻道：" + v.channel));
+  v.aud.forEach(a => m.append(el("span", "tag a", a)));
+  const n = $("#dl-note"); n.replaceChildren();
+  if (v.mats.length) n.append(el("div", "", "材料：" + v.mats.join("、")));
+  if (v.note) n.append(el("div", "note", v.note));
+  const pl = PLANS[v.cat], box = $("#dl-plan"); box.replaceChildren(el("h3", "", "教案參考框架｜" + v.cat));
+  const dl = el("dl"); [["建議時間", pl.time], ["事前準備", pl.prep], ["活動流程", pl.flow], ["延伸應用", pl.ext]].forEach(([k, val]) => dl.append(el("dt", "", k), el("dd", "", val)));
+  box.append(dl);
+  $("#dl-yt").href = urlOf(v);
+  syncDlgFav();
+  $("#dlg").showModal();
+}
+function syncDlgFav(){ if (current) $("#dl-fav").textContent = favs.has(current.id) ? "★ 已在我的教案清單" : "☆ 加入我的教案清單"; }
+function closeDlg(){ $("#player").replaceChildren(); current = null; }
+$("#dlg").addEventListener("close", closeDlg);
+$("#dl-x").addEventListener("click", () => $("#dlg").close());
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dl-fav").addEventListener("click", () => { toggleFav(current); syncDlgFav(); });
+async function copy(text, okMsg){
+  try { await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch { const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(okMsg); }
+}
+$("#dl-copy").addEventListener("click", () => copy(urlOf(current), "已複製影片連結"));
+$("#copyList").addEventListener("click", () => {
+  const lines = VIDEOS.filter(v => favs.has(v.id)).map((v, i) => `${i + 1}. 【${v.cat}】${v.title}\n   ${urlOf(v)}`);
+  copy("2027 羊年手作與活動教案清單\n\n" + lines.join("\n"), "已複製清單，可貼到 LINE 或文件");
+});
+$("#printList").addEventListener("click", () => window.print());
+$("#q").addEventListener("input", e => { state.q = e.target.value; refresh(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; refresh(); });
+$("#favToggle").addEventListener("click", () => { state.favOnly = !state.favOnly; refresh(); });
+$("#clear").addEventListener("click", () => { state.q = ""; $("#q").value = ""; state.cat = ""; ["aud","diff","len","lang"].forEach(k => state[k].clear()); refresh(); });
+
+const days = Math.ceil((new Date(2027, 1, 6) - new Date()) / 864e5);
+if (days > 0) { $("#cd-n").textContent = days; $("#countdown").hidden = false; }
+refresh();
+</script>
+</body>
+</html>
